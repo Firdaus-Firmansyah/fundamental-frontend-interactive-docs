@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/docs-website/index.html",
+      "permanent": true
+    }
+  ]
+}
