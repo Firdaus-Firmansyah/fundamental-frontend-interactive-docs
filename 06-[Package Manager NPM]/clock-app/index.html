@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Jam - Latihan NPM</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div class="clock-container">
+    <h1>Jam Digital Waktu Nyata</h1>
+    <div id="clockDisplay" class="clock">
+      --:--:--
+    </div>
+    <p id="dateDisplay" class="date">Sedang memuat tanggal...</p>
+    
+    <div class="footer">
+      Ditenagai oleh <strong>jQuery</strong> dan <strong>Moment.js</strong>
+    </div>
+  </div>
+
+  <!-- Memanggil library dari node_modules secara tradisional -->
+  <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="./node_modules/moment/min/moment.min.js"></script>
+  
+  <!-- Memanggil script logika kita sendiri -->
+  <script src="./src/index.js"></script>
+</body>
+</html>

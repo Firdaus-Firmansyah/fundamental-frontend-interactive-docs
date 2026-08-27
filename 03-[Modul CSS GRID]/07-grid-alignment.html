@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan: Alignment pada CSS Grid</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+
+    h2, h3 {
+      text-align: center;
+    }
+
+    .demo-section {
+      margin-bottom: 50px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .box {
+      background-color: #ffaa85;
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 4px;
+      padding: 10px;
+      border: 2px dashed #e74c3c; /* Garis tepi untuk melihat ukuran asli box vs isi kontennya */
+    }
+
+    .box:nth-child(even) {
+      background-color: #b3e5fc;
+      border-color: #2980b9;
+      color: #333;
+    }
+
+    code {
+      display: block;
+      margin-top: 10px;
+      background: rgba(0,0,0,0.1);
+      padding: 4px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    /* =========================================
+       1. JUSTIFY-ITEMS & ALIGN-ITEMS (Container)
+       ========================================= */
+    .grid-items-align {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 150px; /* Tinggi baris tetap 150px agar terlihat ruang kosongnya */
+      gap: 10px;
+      background-color: #ddd;
+      padding: 10px;
+      
+      /* [EDUKASI] Alignment untuk seluruh item di dalam selnya masing-masing */
+      justify-items: center; /* Rata tengah horizontal */
+      align-items: center;   /* Rata tengah vertikal */
+    }
+
+    /* =========================================
+       2. JUSTIFY-CONTENT & ALIGN-CONTENT (Container)
+       ========================================= */
+    .grid-content-align {
+      display: grid;
+      /* Ukuran track dibuat lebih kecil (100px) dari ukuran container (400px) agar tersisa ruang kosong */
+      grid-template-columns: 100px 100px 100px;
+      grid-template-rows: 100px 100px;
+      gap: 10px;
+      background-color: #ddd;
+      padding: 10px;
+      height: 400px; /* Container sengaja dibuat tinggi agar terlihat ruang kosong vertikal */
+      
+      /* [EDUKASI] Alignment untuk keseluruhan kotak Grid-nya di dalam Container */
+      justify-content: center; /* Rata tengah horizontal (seluruh kumpulan grid) */
+      align-content: end;      /* Menempel ke bawah (seluruh kumpulan grid) */
+    }
+
+    /* =========================================
+       3. JUSTIFY-SELF & ALIGN-SELF (Grid Item)
+       ========================================= */
+    .grid-self-align {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 150px;
+      gap: 10px;
+      background-color: #ddd;
+      padding: 10px;
+      
+      /* Secara default container membuat isinya merentang (stretch) */
+      justify-items: stretch;
+      align-items: stretch;
+    }
+
+    /* Spesifik mengatur per-item */
+    .item-self-1 {
+      /* [EDUKASI] Item ini menolak untuk 'stretch' dan memilih minggir ke kanan atas */
+      justify-self: end;
+      align-self: start;
+    }
+    
+    .item-self-2 {
+      /* [EDUKASI] Item ini memilih berada di tengah-tengah secara presisi */
+      justify-self: center;
+      align-self: center;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h2>Latihan: Alignment (Perataan) pada CSS Grid</h2>
+  
+  <!-- DEMO ITEMS ALIGNMENT -->
+  <section class="demo-section">
+    <h3>1. <code>justify-items</code> & <code>align-items</code> (Bapak mengatur Anak di dalam kamarnya)</h3>
+    <p style="text-align: center;">Setiap item diposisikan persis di tengah-tengah (secara vertikal dan horizontal) di dalam <i>Cell</i>-nya masing-masing.</p>
+    <div class="grid-items-align">
+      <div class="box">Item 1</div>
+      <div class="box">Item 2</div>
+      <div class="box">Item 3</div>
+    </div>
+  </section>
+
+  <!-- DEMO CONTENT ALIGNMENT -->
+  <section class="demo-section">
+    <h3>2. <code>justify-content</code> & <code>align-content</code> (Bapak mengatur Letak Rumahnya)</h3>
+    <p style="text-align: center;">Mengatur posisi <b>seluruh</b> kotak grid yang tergabung, terhadap sisa ruangan *Container* (Bapaknya) yang masih lega.</p>
+    <div class="grid-content-align">
+      <div class="box">Item 1</div>
+      <div class="box">Item 2</div>
+      <div class="box">Item 3</div>
+      <div class="box">Item 4</div>
+      <div class="box">Item 5</div>
+      <div class="box">Item 6</div>
+    </div>
+  </section>
+
+  <!-- DEMO SELF ALIGNMENT -->
+  <section class="demo-section">
+    <h3>3. <code>justify-self</code> & <code>align-self</code> (Anak Mengatur Dirinya Sendiri)</h3>
+    <p style="text-align: center;">Secara umum (<i>default</i>), item akan merentang secara penuh (<i>stretch</i>). Tapi beberapa item bisa 'memberontak' dan mengatur posisinya sendiri.</p>
+    <div class="grid-self-align">
+      <div class="box item-self-1">
+        Kotak 1<br>
+        <code>justify-self: end; align-self: start;</code>
+      </div>
+      <div class="box item-self-2">
+        Kotak 2<br>
+        <code>justify-self: center; align-self: center;</code>
+      </div>
+      <div class="box">Kotak 3 (Otomatis Stretch)</div>
+    </div>
+  </section>
+
+</body>
+</html>

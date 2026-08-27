@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan 7: Slot Element</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+  </style>
+</head>
+<body>
+
+  <h2>Uji Coba 1: Memberikan Konten (Light DOM)</h2>
+  <!-- Teks "Aku adalah konten yang akan tampil." akan memproyeksikan diri ke dalam <slot> -->
+  <my-paragraph color="salmon" size="24">
+    Aku adalah konten yang akan tampil.
+  </my-paragraph>
+
+  <hr>
+
+  <h2>Uji Coba 2: Kosong (Mengandalkan Fallback)</h2>
+  <!-- Karena tag ini kosong, maka Fallback Content di dalam <slot> yang akan dimunculkan -->
+  <my-paragraph color="dodgerblue" size="18"></my-paragraph>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

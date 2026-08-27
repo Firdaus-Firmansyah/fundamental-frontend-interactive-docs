@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan: Flexbox vs CSS Grid</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+      background-color: #f4f4f9;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    .demo-section {
+      margin-bottom: 50px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Common Box Styles */
+    .box {
+      padding: 20px;
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+    .header { background-color: #ff6b6b; }
+    .sidebar { background-color: #4ecdc4; }
+    .main { background-color: #45b7d1; min-height: 150px; }
+    .footer { background-color: #f7b731; }
+
+    /* =========================================
+       1. LAYOUT MENGGUNAKAN FLEXBOX
+       ========================================= */
+    /* Flexbox Butuh 2 Container (Satu vertikal, Satu horizontal) */
+    .flex-container-outer {
+      display: flex;
+      flex-direction: column; /* Baris vertikal */
+      gap: 10px;
+    }
+
+    .flex-container-inner {
+      display: flex;
+      flex-direction: row; /* Baris horizontal */
+      gap: 10px;
+    }
+
+    /* Pengaturan ukuran dibebankan ke item (Flex Item) */
+    .flex-container-inner .sidebar {
+      flex-basis: 25%; /* Lebar sidebar 25% */
+      flex-shrink: 0;
+    }
+
+    .flex-container-inner .main {
+      flex-grow: 1; /* Main content mengisi sisa ruang (75%) */
+    }
+
+    /* =========================================
+       2. LAYOUT MENGGUNAKAN CSS GRID
+       ========================================= */
+    /* Grid HANYA Butuh 1 Container */
+    .grid-container {
+      display: grid;
+      gap: 10px;
+      
+      /* [EDUKASI] Mendefinisikan template layout (Lebar 25% dan sisa ruang 1fr) secara deklaratif di bapaknya */
+      grid-template-columns: 25% 1fr;
+      /* Mendefinisikan tinggi baris: Header (auto), Konten Tengah (150px min), Footer (auto) */
+      grid-template-rows: auto minmax(150px, auto) auto;
+    }
+
+    /* Mengatur penempatan grid (Grid Item) */
+    .grid-container .header {
+      grid-column: 1 / 3; /* Header memanjang dari kolom 1 sampai akhir kolom 2 */
+    }
+
+    /* Sidebar otomatis masuk ke kolom 1 baris 2 */
+    /* Main Content otomatis masuk ke kolom 2 baris 2 */
+
+    .grid-container .footer {
+      grid-column: 1 / 3; /* Footer memanjang dari kolom 1 sampai akhir kolom 2 */
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Perbandingan Pendekatan Flexbox vs CSS Grid</h2>
+
+  <!-- DEMO FLEXBOX -->
+  <section class="demo-section">
+    <h3>1. Menggunakan Flexbox (Butuh 2 Container)</h3>
+    
+    <!-- Outer Container (Vertikal) -->
+    <div class="flex-container-outer">
+      <div class="box header">Header</div>
+      
+      <!-- Inner Container (Horizontal) -->
+      <div class="flex-container-inner">
+        <div class="box sidebar">Sidebar (25%)</div>
+        <div class="box main">Main Content (75%)</div>
+      </div>
+      
+      <div class="box footer">Footer</div>
+    </div>
+  </section>
+
+
+  <!-- DEMO CSS GRID -->
+  <section class="demo-section">
+    <h3>2. Menggunakan CSS Grid (Hanya 1 Container)</h3>
+    
+    <!-- Single Container -->
+    <div class="grid-container">
+      <div class="box header">Header</div>
+      <div class="box sidebar">Sidebar (25%)</div>
+      <div class="box main">Main Content (1fr)</div>
+      <div class="box footer">Footer</div>
+    </div>
+  </section>
+
+</body>
+</html>

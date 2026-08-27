@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan 8: Lebih Lanjut dalam Shadow DOM</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    main { padding: 10px; border: 2px dashed #0056b3; margin-bottom: 20px; }
+    footer { padding: 10px; border: 2px dashed #333; margin-bottom: 20px; }
+    .demo-section { margin-bottom: 50px; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-section">
+    <h2>1. Demo Pseudo-class: <code>:host()</code> dan <code>:host-context()</code></h2>
+    
+    <main>
+      <h4>Di dalam tag &lt;main&gt;</h4>
+      <my-cool-component class="text-white">
+        <p>Selamat datang di <strong>My Cool Component</strong>! (Dalam Main, class text-white)</p>
+      </my-cool-component>
+
+      <my-cool-component class="text-beige">
+        <p>Selamat datang di <strong>My Cool Component</strong>! (Dalam Main, class text-beige)</p>
+      </my-cool-component>
+    </main>
+    
+    <footer>
+      <h4>Di dalam tag &lt;footer&gt;</h4>
+      <my-cool-component class="text-white">
+        <p>Selamat datang di <strong>My Cool Component</strong>! (Dalam Footer, class text-white)</p>
+      </my-cool-component>
+
+      <my-cool-component class="text-beige">
+        <p>Selamat datang di <strong>My Cool Component</strong>! (Dalam Footer, class text-beige)</p>
+      </my-cool-component>
+    </footer>
+  </div>
+
+
+  <div class="demo-section">
+    <h2>2. Demo Named Slots (Menamai Slot) dan <code>::slotted()</code></h2>
+    
+    <person-details>
+      <span slot="person-name">Ahmad Farhan</span>
+      <li slot="person-details">36</li>
+      <li slot="person-details">Akuntan</li>
+    </person-details>
+
+    <person-details>
+      <span slot="person-name">Budi Santoso</span>
+      <li slot="person-details">Kekal</li>
+      <li slot="person-details">Pahlawan super</li>
+    </person-details>
+
+    <person-details>
+      <span slot="person-name">John Doe</span>
+      <!-- Tidak ada detail, biarkan slot detail menampilkan fallback -->
+    </person-details>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

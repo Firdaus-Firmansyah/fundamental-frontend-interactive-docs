@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan 9: Best Practice Form UI/UX</title>
+  <style>
+    /* Global Styling */
+    body { font-family: 'Inter', 'Segoe UI', sans-serif; margin: 0; padding: 40px 20px; background-color: #f8fafc; display: flex; justify-content: center; }
+    .form-container { background-color: #ffffff; padding: 40px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 100%; max-width: 450px; }
+    h2 { color: #0f172a; margin-top: 0; margin-bottom: 25px; font-size: 24px; text-align: center; }
+    
+    /* BEST PRACTICE 2: Layout Satu Kolom (Single Column Layout) */
+    .form-group { margin-bottom: 24px; display: flex; flex-direction: column; }
+    
+    /* BEST PRACTICE 1: Label diletakkan di atas form control */
+    label { font-weight: 600; color: #334155; margin-bottom: 8px; font-size: 15px; }
+    
+    /* Input standardisasi CSS & Tipografi */
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 12px 16px; font-size: 16px; border: 2px solid #e2e8f0; border-radius: 8px;
+      box-sizing: border-box; transition: all 0.2s; background-color: #fcfcfc;
+    }
+    
+    /* Status Fokus */
+    input:focus-visible { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); background-color: #fff; }
+    
+    /* Status Validasi Error (Dideteksi lewat form class 'submitted' untuk mencegah error muncul di awal) */
+    .form-submitted input:invalid { border-color: #ef4444; background-color: #fef2f2; }
+    
+    /* BEST PRACTICE 3: Teks bantuan penjelas validasi */
+    .hint { font-size: 13px; color: #64748b; margin-top: 6px; display: flex; align-items: center; gap: 5px; }
+    .hint-error { color: #ef4444; font-weight: bold; display: none; }
+    
+    /* Munculkan error hint HANYA jika form sudah disubmit dan isiannya salah */
+    .form-submitted input:invalid ~ .hint-error { display: block; }
+    .form-submitted input:invalid ~ .hint-default { display: none; }
+
+    /* Button Styling */
+    button {
+      width: 100%; padding: 16px; background-color: #2563eb; color: white; border: none; 
+      border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: 700; transition: all 0.2s; margin-top: 10px;
+    }
+    button:hover:not(:disabled) { background-color: #1d4ed8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+    
+    /* Status tombol saat sedang memproses */
+    button:disabled { background-color: #94a3b8; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Buat Akun Baru</h2>
+
+    <form id="bestPracticeForm" novalidate>
+      <!-- novalidate mematikan tooltip error bawaan browser agar kita bisa pakai UI kustom kita sendiri -->
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <!-- BEST PRACTICE 3: Menggunakan aria-describedby untuk aksesibilitas -->
+        <input type="text" id="username" name="username" required minlength="4" aria-describedby="username-hint" placeholder="Pilih username Anda">
+        <span class="hint hint-default" id="username-hint">Minimal 4 karakter, tanpa spasi.</span>
+        <span class="hint hint-error">⚠️ Username wajib diisi minimal 4 karakter!</span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Kata Sandi</label>
+        <input type="password" id="password" name="password" required minlength="8" aria-describedby="password-hint" placeholder="••••••••">
+        <span class="hint hint-default" id="password-hint">Minimal 8 karakter kombinasi huruf & angka.</span>
+        <span class="hint hint-error">⚠️ Kata sandi terlalu lemah (minimal 8 karakter).</span>
+      </div>
+
+      <!-- BEST PRACTICE 4: Caption tombol spesifik, bukan sekadar "Submit" -->
+      <!-- BEST PRACTICE 5: Tombol JANGAN di-disable dari awal. Biarkan ditekan dulu agar user bisa lihat errornya -->
+      <button type="submit" id="submitBtn">Daftar Akun Sekarang</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('bestPracticeForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Mencegah reload
+      
+      // Tambahkan class 'form-submitted' untuk mentrigger CSS merah (error)
+      form.classList.add('form-submitted');
+
+      // Cek apakah seluruh input sudah valid secara HTML (required, minlength, dll)
+      if (form.checkValidity()) {
+        // JIKA VALID:
+        // BEST PRACTICE 5 (Bagian 2): DISABLE tombol SETELAH dipencet agar tidak terjadi klik dobel (spam data ke server)
+        submitBtn.disabled = true;
+        submitBtn.innerText = "⏳ Sedang Memproses...";
+
+        // Simulasi pengiriman data ke server selama 2 detik
+        setTimeout(() => {
+          alert('Berhasil! Akun Anda telah dibuat. 🎉');
+          form.reset(); // Kosongkan form
+          form.classList.remove('form-submitted');
+          
+          // Kembalikan tombol ke semula
+          submitBtn.disabled = false;
+          submitBtn.innerText = "Daftar Akun Sekarang";
+        }, 2000);
+      } else {
+        // JIKA TIDAK VALID:
+        // Biarkan tombol aktif, CSS merah akan menyala memberi tahu user letak kesalahannya!
+        console.log("Validasi gagal, silakan perbaiki kolom yang merah.");
+      }
+    });
+  </script>
+
+</body>
+</html>

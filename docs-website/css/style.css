@@ -1,0 +1,363 @@
+/* NEO-BRUTALISM RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #fef08a; /* Bright Yellow */
+  --text-main: #000000;
+  --border-thick: 4px solid #000;
+  --shadow-solid: 6px 6px 0px #000;
+  --shadow-hover: 2px 2px 0px #000;
+  
+  --color-pink: #f472b6;
+  --color-blue: #93c5fd;
+  --color-green: #86efac;
+  --color-yellow: #fde047;
+  --color-cyan: #67e8f9;
+  --color-orange: #fdba74;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image: radial-gradient(#000 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--text-main);
+  font-family: 'Space Grotesk', sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, .badge, .brand h2 {
+  font-family: 'Lexend Mega', sans-serif;
+  text-transform: uppercase;
+}
+
+/* LAYOUT */
+.layout-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.mobile-header {
+  display: none;
+  background: var(--color-pink);
+  border-bottom: var(--border-thick);
+  padding: 15px 20px;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.mobile-header h1 {
+  font-size: 1.2rem;
+}
+
+#menuToggle {
+  background: #fff;
+  border: 2px solid #000;
+  padding: 5px 10px;
+  font-family: 'Lexend Mega', sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 320px;
+  background-color: #fff;
+  border-right: var(--border-thick);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 10px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: #000;
+}
+
+.brand {
+  padding: 30px 20px;
+  background: var(--color-cyan);
+  border-bottom: var(--border-thick);
+}
+
+.brand p {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+#toc {
+  flex-grow: 1;
+}
+
+#toc ul {
+  list-style: none;
+}
+
+#toc li {
+  border-bottom: 2px solid #000;
+}
+
+#toc a {
+  display: block;
+  padding: 15px 20px;
+  color: #000;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+#toc a:hover, #toc a.active {
+  background-color: #000;
+  color: #fff;
+  padding-left: 30px;
+}
+
+.sidebar-footer {
+  padding: 20px;
+  border-top: var(--border-thick);
+  background: var(--color-yellow);
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* MAIN CONTENT */
+.content {
+  flex-grow: 1;
+  padding: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* HERO SECTION */
+.hero-section {
+  background: #fff;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-solid);
+  padding: 40px;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.glitch-text {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  text-shadow: 4px 4px 0px var(--color-pink), -4px -4px 0px var(--color-cyan);
+}
+
+.hero-desc {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* JOURNAL CARDS */
+.journal-card {
+  border: var(--border-thick);
+  box-shadow: var(--shadow-solid);
+  margin-bottom: 50px;
+  background: #fff;
+}
+
+.card-header {
+  padding: 20px;
+  border-bottom: var(--border-thick);
+  background: inherit;
+}
+
+.badge {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+}
+
+.card-header h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+/* TAB NAVIGATION */
+.tab-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: #fff;
+  border: 2px solid #000;
+  padding: 8px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px #000;
+  transition: all 0.1s;
+}
+
+.tab-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000;
+}
+
+.tab-btn.active {
+  background: #000;
+  color: #fff;
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+/* TAB PANELS */
+.card-body {
+  padding: 30px;
+  background: #fff;
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tab-panel h3 {
+  margin: 10px 0 15px;
+  border-bottom: 4px solid #000;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.tab-panel p {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+/* HIGHLIGHTS & CODE */
+.highlight {
+  background: var(--color-yellow);
+  border: 2px solid #000;
+  padding: 15px;
+  font-weight: bold;
+  box-shadow: 3px 3px 0px #000;
+  margin: 20px 0;
+}
+
+.brutal-code {
+  background: #1e1e1e;
+  color: #00ff00;
+  font-family: 'Fira Code', monospace;
+  padding: 20px;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-solid);
+  overflow-x: auto;
+  font-size: 0.95rem;
+  margin-top: 15px;
+}
+
+/* BRUTAL IFRAME (LIVE PRAKTIKUM) */
+.brutal-window {
+  border: var(--border-thick);
+  box-shadow: var(--shadow-solid);
+  margin-top: 20px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.window-bar {
+  background: #e5e7eb;
+  border-bottom: var(--border-thick);
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Lexend Mega', sans-serif;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.window-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.window-controls span {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #000;
+}
+
+.c-red { background: #ef4444; }
+.c-yellow { background: #eab308; }
+.c-green { background: #22c55e; }
+
+.brutal-iframe {
+  width: 100%;
+  height: 600px; /* Lebar default untuk preview */
+  border: none;
+  background-color: #fff;
+}
+
+/* COLORS */
+.pink .card-header { background: var(--color-pink); }
+.yellow .card-header { background: var(--color-yellow); }
+.green .card-header { background: var(--color-green); }
+.blue .card-header { background: var(--color-blue); }
+.cyan .card-header { background: var(--color-cyan); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .layout-wrapper {
+    flex-direction: column;
+  }
+  
+  .mobile-header {
+    display: flex;
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    display: none;
+  }
+  
+  .sidebar.active {
+    display: flex;
+  }
+  
+  .content {
+    padding: 15px;
+  }
+  
+  .glitch-text {
+    font-size: 2rem;
+  }
+
+  .brutal-iframe {
+    height: 400px;
+  }
+}

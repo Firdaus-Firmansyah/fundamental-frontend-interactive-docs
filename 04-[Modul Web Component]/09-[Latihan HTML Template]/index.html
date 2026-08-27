@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan 9: HTML Template</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background-color: #f7f7f7; }
+    .container { max-width: 600px; margin: auto; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Daftar Artikel</h1>
+
+    <!-- PENGGUNAAN KETIGA: Custom Element murni dari HTML -->
+    <blog-item>
+      <span slot="title">Menguasai Web Component di 2026</span>
+      <span slot="description">Pelajari 3 pilar utama: Custom Element, Shadow DOM, dan HTML Template secara mendalam.</span>
+    </blog-item>
+
+    <blog-item>
+      <span slot="title">CSS Grid vs Flexbox</span>
+      <span slot="description">Kapan harus menggunakan Grid dan kapan Flexbox adalah solusi terbaik?</span>
+    </blog-item>
+
+    <blog-item>
+      <!-- Akan menggunakan fallback content dari slot -->
+    </blog-item>
+  </div>
+
+  <!-- PENGGUNAAN PERTAMA: Menyimpan Template -->
+  <!-- Template ini BUKAN komponen aktif, hanya cetakan yang akan disedot oleh JavaScript -->
+  <template id="blogItemTemplate">
+    <style>
+      /* Styling yang diisolasi di dalam Shadow DOM */
+      :host {
+        display: block;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+        padding: 20px;
+        transition: transform 0.2s;
+      }
+      :host(:hover) {
+        transform: translateY(-5px);
+      }
+      .blog__title {
+        margin-top: 0;
+        color: #2c3e50;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+      }
+      .blog__description {
+        color: #555;
+        line-height: 1.6;
+      }
+    </style>
+    
+    <article class="blog-item">
+      <h2 class="blog__title">
+        <slot name="title">[Judul Artikel Kosong]</slot>
+      </h2>
+      <div class="blog__description">
+        <p><slot name="description">[Tidak ada deskripsi yang disertakan untuk artikel ini]</slot></p>
+      </div>
+    </article>
+  </template>
+
+  <!-- PENGGUNAAN KEDUA: Memanggil Script -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>

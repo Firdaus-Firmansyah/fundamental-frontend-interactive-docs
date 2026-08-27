@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan 5: Dasar Shadow DOM</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    
+    /* CSS GLOBAL: Seharusnya mewarnai semua elemen H1 di layar */
+    h1 { color: red !important; }
+  </style>
+</head>
+<body>
+  
+  <h1>Ini adalah konten &lt;h1&gt; dalam Light DOM (DOM Utama)</h1>
+  <p>Teks H1 di atas akan berwarna <b>Merah</b> karena terpengaruh CSS Global.</p>
+
+  <hr style="margin: 30px 0;">
+
+  <!-- Kita akan menyuntikkan Shadow DOM melalui JS ke dokumen ini -->
+
+  <script src="main.js"></script>
+</body>
+</html>

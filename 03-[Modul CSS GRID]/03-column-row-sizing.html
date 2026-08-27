@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan: Menentukan Ukuran Kolom dan Baris CSS Grid</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+      background-color: #f4f4f9;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    .demo-section {
+      margin-bottom: 50px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Common Box Styles */
+    .box {
+      padding: 20px;
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    .box:nth-child(even) { background-color: #ff6b6b; }
+    .box:nth-child(odd) { background-color: #4ecdc4; }
+    
+    /* =========================================
+       1. EKSPLISIT GRID (Mencetak Kolom & Baris)
+       ========================================= */
+    .grid-container-explicit {
+      display: grid;
+      
+      /* [EDUKASI] Mencetak 3 Kolom secara Tersurat (Eksplisit) beserta nama Grid Line-nya */
+      grid-template-columns: [kiri] 5em [tengah1] 100px [tengah2] 30% [kanan];
+      
+      /* [EDUKASI] Mencetak 2 Baris secara Eksplisit */
+      grid-template-rows: [atas] 150px [tengah1] 200px [bawah];
+      
+      gap: 10px;
+    }
+
+    /* =========================================
+       2. IMPLISIT GRID (Otomatis dari Sisa Elemen)
+       ========================================= */
+    .grid-container-implicit {
+      display: grid;
+      
+      grid-template-columns: 5em 100px 30%;
+      
+      /* [EDUKASI] Hanya mencetak 1 Baris Eksplisit */
+      grid-template-rows: 150px;
+      
+      /* [EDUKASI] Mengatur tinggi SEMUA baris Implisit (otomatis) menjadi 100px */
+      grid-auto-rows: 100px;
+      
+      gap: 10px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h2>Latihan Sizing Kolom dan Baris</h2>
+
+  <!-- DEMO EKSPLISIT -->
+  <section class="demo-section">
+    <h3>1. Eksplisit Grid (3 Kolom x 2 Baris)</h3>
+    <p>Silakan <i>Inspect Element</i> dan nyalakan <i>Grid Badge</i> untuk melihat ukuran <b>5em</b>, <b>100px</b>, dan <b>30%</b> serta baris <b>150px</b> dan <b>200px</b>.</p>
+    
+    <div class="grid-container-explicit">
+      <!-- Kita isi persis 6 elemen (3x2) -->
+      <div class="box">Item 1</div>
+      <div class="box">Item 2</div>
+      <div class="box">Item 3</div>
+      <div class="box">Item 4</div>
+      <div class="box">Item 5</div>
+      <div class="box">Item 6</div>
+    </div>
+  </section>
+
+
+  <!-- DEMO IMPLISIT -->
+  <section class="demo-section">
+    <h3>2. Implisit Grid (Otomatis Menangani Kelebihan Elemen)</h3>
+    <p>Hanya diatur 1 baris eksplisit setinggi <b>150px</b>. Sisanya otomatis dibuat setinggi <b>100px</b> menggunakan <code>grid-auto-rows</code>.</p>
+    
+    <div class="grid-container-implicit">
+      <!-- Baris 1 (Eksplisit: 150px) -->
+      <div class="box">Item 1 (150px)</div>
+      <div class="box">Item 2 (150px)</div>
+      <div class="box">Item 3 (150px)</div>
+      
+      <!-- Baris 2 (Implisit: 100px) -->
+      <div class="box">Item 4 (100px)</div>
+      <div class="box">Item 5 (100px)</div>
+      <div class="box">Item 6 (100px)</div>
+
+      <!-- Baris 3 (Implisit: 100px) -->
+      <div class="box">Item 7 (100px)</div>
+      <div class="box">Item 8 (100px)</div>
+      <div class="box">Item 9 (100px)</div>
+    </div>
+  </section>
+
+</body>
+</html>

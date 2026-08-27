@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan 5: Custom Validation (JavaScript)</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; max-width: 600px; background-color: #fdfaf6; }
+    h1 { color: #d35400; border-bottom: 2px solid #e67e22; padding-bottom: 10px; }
+    form { background-color: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 20px; }
+    
+    label { display: block; margin-bottom: 5px; font-weight: bold; color: #34495e; }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 10px; border: 1px solid #bdc3c7; border-radius: 4px; box-sizing: border-box; font-size: 16px;
+    }
+    
+    /* Indikator visual real-time */
+    input:focus { outline: none; border-color: #e67e22; box-shadow: 0 0 5px rgba(230, 126, 34, 0.5); }
+    input:invalid:not(:placeholder-shown) { border-color: #e74c3c; }
+    input:valid:not(:placeholder-shown) { border-color: #2ecc71; }
+    
+    /* Tempat pesan error kustom (Realtime) */
+    .error-message { color: #e74c3c; font-size: 13px; font-weight: bold; display: block; margin-top: 5px; min-height: 18px; }
+    
+    button {
+      width: 100%; padding: 12px; background-color: #e67e22; color: white; border: none; 
+      border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold;
+    }
+    button:hover { background-color: #d35400; }
+  </style>
+</head>
+<body>
+
+  <h1>Validasi Kustom (JavaScript)</h1>
+  <p style="font-size: 14px; color: #7f8c8d;">Pesan error bawaan browser bahasa Inggris akan kita terjemahkan dan sesuaikan (Custom Validity). Selain itu, error akan muncul secara realtime saat Anda mengetik!</p>
+
+  <form id="customForm" novalidate>
+    <!-- Kita pasang novalidate agar kita bisa menampilkan error kustom kita sendiri di bawah input -->
+    
+    <div class="form-group">
+      <label for="username">Username (Wajib, 5-10 karakter):</label>
+      <input type="text" id="username" name="username" required minlength="5" maxlength="10" placeholder="Ketik username...">
+      <!-- Tempat penampung pesan error realtime -->
+      <span class="error-message" id="usernameError"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="kodepos">Kode Pos (Wajib, Pola Angka):</label>
+      <!-- Pola: Persis 5 digit angka -->
+      <input type="text" id="kodepos" name="kodepos" required pattern="^[0-9]{5}$" placeholder="misal: 40123">
+      <span class="error-message" id="kodeposError"></span>
+    </div>
+
+    <button type="submit">Daftar Sekarang</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('customForm');
+    const inputUsername = document.getElementById('username');
+    const inputKodepos = document.getElementById('kodepos');
+    const usernameError = document.getElementById('usernameError');
+    const kodeposError = document.getElementById('kodeposError');
+
+    // FUNGSI 1: Validasi Username (Realtime)
+    function checkUsername() {
+      // 1. Cek jika kosong
+      if (inputUsername.validity.valueMissing) {
+        inputUsername.setCustomValidity('Woy! Username tidak boleh kosong, Bos!');
+      } 
+      // 2. Cek jika kepanjangan/kependekan
+      else if (inputUsername.validity.tooShort) {
+        inputUsername.setCustomValidity('Username minimal 5 karakter ya!');
+      } 
+      // 3. JIKA VALID (Wajib dikosongkan pesannya)
+      else {
+        inputUsername.setCustomValidity(''); 
+      }
+      // Tampilkan pesan ke elemen HTML span (jika ada error, pesan muncul; jika valid, string kosong)
+      usernameError.innerText = inputUsername.validationMessage;
+    }
+
+    // FUNGSI 2: Validasi Kode Pos (Realtime)
+    function checkKodepos() {
+      if (inputKodepos.validity.valueMissing) {
+        inputKodepos.setCustomValidity('Kode pos wajib diisi.');
+      } else if (inputKodepos.validity.patternMismatch) {
+        inputKodepos.setCustomValidity('Kode pos harus berupa TEPAT 5 digit angka!');
+      } else {
+        inputKodepos.setCustomValidity('');
+      }
+      kodeposError.innerText = inputKodepos.validationMessage;
+    }
+
+    // PASANG EVENT LISTENER (Realtime saat diketik atau form mau disubmit)
+    
+    // Saat form mendeteksi data "invalid" (misal saat ditekan tombol submit)
+    inputUsername.addEventListener('invalid', checkUsername);
+    inputKodepos.addEventListener('invalid', checkKodepos);
+
+    // Saat user sedang mengetik (realtime memperbaiki data)
+    inputUsername.addEventListener('input', checkUsername);
+    inputKodepos.addEventListener('input', checkKodepos);
+
+    // Hentikan proses reload form jika klik submit saat tidak ada error (Untuk simulasi saja)
+    form.addEventListener('submit', function(event) {
+      // Cek apakah seluruh form sudah valid?
+      if (!form.checkValidity()) {
+        event.preventDefault(); // Hentikan pengiriman jika masih ada error
+      } else {
+        event.preventDefault();
+        alert('Data Berhasil Dikirim dengan Sempurna! 🎉');
+      }
+    });
+  </script>
+
+</body>
+</html>

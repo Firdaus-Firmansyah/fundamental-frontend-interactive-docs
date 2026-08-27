@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan: Senjata Rahasia CSS Grid</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+      background-color: #f4f4f9;
+    }
+
+    h2, h3 {
+      text-align: center;
+      color: #333;
+    }
+
+    .demo-section {
+      margin-bottom: 50px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .box {
+      padding: 20px;
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80px;
+    }
+
+    .box:nth-child(1) { background-color: #ff6b6b; }
+    .box:nth-child(2) { background-color: #4ecdc4; }
+    .box:nth-child(3) { background-color: #45b7d1; }
+    .box:nth-child(4) { background-color: #f7b731; }
+    .box:nth-child(5) { background-color: #a55eea; }
+    .box:nth-child(6) { background-color: #2bcbba; }
+    .box:nth-child(7) { background-color: #fc5c65; }
+    .box:nth-child(8) { background-color: #26de81; }
+
+    /* =========================================
+       1. FRACTION UNIT (fr)
+       ========================================= */
+    .grid-fraction {
+      display: grid;
+      /* [EDUKASI] Kolom tengah mendapatkan sisa porsi 2x lipat dari kolom pinggir */
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 10px;
+    }
+
+    /* =========================================
+       2. REPEAT() FUNCTION
+       ========================================= */
+    .grid-repeat {
+      display: grid;
+      /* [EDUKASI] Mencetak pola selang-seling (1fr 2fr) diulang 3x (total 6 kolom) */
+      grid-template-columns: repeat(3, 1fr 2fr);
+      gap: 10px;
+    }
+
+    /* =========================================
+       3. FLUID COLUMN (auto-fill + minmax)
+       ========================================= */
+    .grid-fluid {
+      display: grid;
+      /* [EDUKASI] Keajaiban Responsif Tanpa Media Query! 
+         Ukuran kartu dijaga minimal 150px, jika sisa layar masih lebar, kartu merenggang sampai 1fr. 
+         auto-fill akan terus menambah kolom jika layar lebar, dan memindahkan ke baris bawah jika layar sempit. */
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h2>Eksperimen Fitur Spesial CSS Grid</h2>
+
+  <!-- DEMO FRACTION UNIT -->
+  <section class="demo-section">
+    <h3>1. Fraction Unit (<code>fr</code>)</h3>
+    <p style="text-align: center;">Menggunakan: <code>grid-template-columns: 1fr 2fr 1fr;</code></p>
+    <div class="grid-fraction">
+      <div class="box">1 Porsi (1fr)</div>
+      <div class="box">2 Porsi (2fr)</div>
+      <div class="box">1 Porsi (1fr)</div>
+    </div>
+  </section>
+
+  <!-- DEMO REPEAT FUNCTION -->
+  <section class="demo-section">
+    <h3>2. Fungsi <code>repeat()</code></h3>
+    <p style="text-align: center;">Menggunakan: <code>grid-template-columns: repeat(3, 1fr 2fr);</code></p>
+    <div class="grid-repeat">
+      <div class="box">1fr</div>
+      <div class="box">2fr</div>
+      <div class="box">1fr</div>
+      <div class="box">2fr</div>
+      <div class="box">1fr</div>
+      <div class="box">2fr</div>
+    </div>
+  </section>
+
+  <!-- DEMO FLUID COLUMN -->
+  <section class="demo-section">
+    <h3>3. Fluid Column (<code>auto-fill</code> + <code>minmax()</code>)</h3>
+    <p style="text-align: center;">Coba kecilkan ukuran browser Anda! Layout ini responsif tanpa <code>@media</code> query sedikit pun.<br>
+    Menggunakan: <code>grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));</code></p>
+    <div class="grid-fluid">
+      <div class="box">Kartu 1</div>
+      <div class="box">Kartu 2</div>
+      <div class="box">Kartu 3</div>
+      <div class="box">Kartu 4</div>
+      <div class="box">Kartu 5</div>
+      <div class="box">Kartu 6</div>
+      <div class="box">Kartu 7</div>
+      <div class="box">Kartu 8</div>
+    </div>
+  </section>
+
+</body>
+</html>

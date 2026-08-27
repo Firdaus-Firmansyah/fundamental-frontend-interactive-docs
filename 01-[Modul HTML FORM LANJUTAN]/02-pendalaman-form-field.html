@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan 2: Pendalaman Form Field</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; max-width: 700px; background-color: #f4f7f6; }
+    h1 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+    form { background-color: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; color: #34495e; }
+    
+    /* Styling dasar input agar terlihat rapi */
+    input[type="text"], input[type="email"], input[type="date"], input[type="time"], input[type="datetime-local"], select {
+      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+    }
+    
+    /* Penting: Praktik terbaik untuk textarea agar hanya bisa resize vertikal */
+    textarea {
+      width: 100%; height: 100px; padding: 10px; border: 1px solid #ccc; border-radius: 4px;
+      resize: vertical; /* Mencegah layout rusak secara horizontal */
+      box-sizing: border-box;
+    }
+
+    .radio-group, .checkbox-group { display: flex; gap: 15px; margin-top: 5px; }
+    .radio-group label, .checkbox-group label { font-weight: normal; display: inline-flex; align-items: center; gap: 5px; }
+    
+    button[type="submit"] {
+      width: 100%; padding: 12px; background-color: #3498db; color: white; border: none; 
+      border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 10px;
+    }
+    button[type="submit"]:hover { background-color: #2980b9; }
+  </style>
+</head>
+<body>
+
+  <h1>Pendaftaran Seminar Front-End</h1>
+  
+  <form action="#" method="POST">
+    <!-- INPUT TERSEMBUNYI (HIDDEN) -->
+    <!-- Sangat berguna untuk mengirim token keamanan atau ID internal ke server secara diam-diam -->
+    <input type="hidden" name="user_id" value="12345ABC">
+    <input type="hidden" name="event_id" value="FE-SEMINAR-2026">
+
+    <!-- TEXT & BUILT-IN VALIDATION -->
+    <div class="form-group">
+      <label for="nama_lengkap">Nama Lengkap (Text):</label>
+      <input type="text" id="nama_lengkap" name="nama" required placeholder="Masukkan nama Anda">
+    </div>
+
+    <div class="form-group">
+      <label for="email_peserta">Alamat Email (Email):</label>
+      <!-- Browser otomatis memvalidasi apakah ada karakter '@' -->
+      <input type="email" id="email_peserta" name="email" required placeholder="contoh@dicoding.com">
+    </div>
+
+    <!-- DATE & TIME -->
+    <div class="form-group">
+      <label for="tanggal_lahir">Tanggal Lahir (Date):</label>
+      <input type="date" id="tanggal_lahir" name="tanggal_lahir">
+    </div>
+
+    <div class="form-group">
+      <label for="waktu_sesi">Pilih Jadwal Sesi (Datetime-local):</label>
+      <input type="datetime-local" id="waktu_sesi" name="jadwal">
+    </div>
+
+    <!-- RADIO (Pilih Salah Satu) -->
+    <div class="form-group">
+      <label>Status Pekerjaan (Radio):</label>
+      <div class="radio-group">
+        <!-- Atribut "name" harus sama agar browser tahu ini satu kesatuan grup -->
+        <label><input type="radio" name="pekerjaan" value="pelajar" required> Pelajar/Mahasiswa</label>
+        <label><input type="radio" name="pekerjaan" value="karyawan"> Karyawan</label>
+        <label><input type="radio" name="pekerjaan" value="freelance"> Freelance</label>
+      </div>
+    </div>
+
+    <!-- SELECT (Dropdown) -->
+    <div class="form-group">
+      <label for="provinsi">Provinsi Asal (Select):</label>
+      <select id="provinsi" name="provinsi" required>
+        <!-- Praktik Terbaik: Opsi default tidak memiliki value, didisable, dan terpilih (selected) -->
+        <option value="" disabled selected>Pilih salah satu...</option>
+        <option value="DKI Jakarta">DKI Jakarta</option>
+        <option value="Jawa Barat">Jawa Barat</option>
+        <option value="Jawa Tengah">Jawa Tengah</option>
+        <option value="Jawa Timur">Jawa Timur</option>
+      </select>
+    </div>
+
+    <!-- CHECKBOX (Pilih Lebih Dari Satu) -->
+    <div class="form-group">
+      <label>Materi yang Diminati (Checkbox):</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="minat" value="HTML"> HTML Lanjutan</label>
+        <label><input type="checkbox" name="minat" value="CSS"> CSS Flexbox/Grid</label>
+        <label><input type="checkbox" name="minat" value="JS"> DOM JavaScript</label>
+      </div>
+    </div>
+
+    <!-- DATALIST (Autocomplete/Suggestion) -->
+    <div class="form-group">
+      <label for="browser">Browser Favorit (Datalist):</label>
+      <!-- Atribut "list" pada input harus sama dengan "id" pada datalist -->
+      <input type="text" id="browser" name="browser" list="browser_options" placeholder="Mulai ketik (misal: Chr...)">
+      <datalist id="browser_options">
+        <option value="Google Chrome"></option>
+        <option value="Mozilla Firefox"></option>
+        <option value="Safari"></option>
+        <option value="Microsoft Edge"></option>
+        <option value="Opera"></option>
+      </datalist>
+    </div>
+
+    <!-- RANGE & COLOR -->
+    <div class="form-group">
+      <label for="pengalaman">Tingkat Pengalaman Coding (Range):</label>
+      <input type="range" id="pengalaman" name="level" min="1" max="10" value="5">
+    </div>
+
+    <div class="form-group">
+      <label for="warna_favorit">Warna Baju Sertifikat (Color):</label>
+      <input type="color" id="warna_favorit" name="warna" value="#3498db">
+    </div>
+
+    <!-- TEXTAREA -->
+    <div class="form-group">
+      <label for="alasan">Alasan Mengikuti Kelas (Textarea):</label>
+      <textarea id="alasan" name="alasan" placeholder="Tuliskan motivasi Anda di sini..."></textarea>
+    </div>
+
+    <button type="submit">Kirim Pendaftaran</button>
+  </form>
+
+</body>
+</html>

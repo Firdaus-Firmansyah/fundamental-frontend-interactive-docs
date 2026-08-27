@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan 6: Shadow DOM pada Custom Element</title>
+  <style>
+    body { font-family: sans-serif; padding: 30px; }
+    
+    /* Global CSS yang berusaha merusak style komponen */
+    .wrapper { border: 5px dashed red !important; }
+    span { color: red !important; font-size: 40px !important; }
+  </style>
+</head>
+<body>
+
+  <h1>Shadow DOM untuk Web Component</h1>
+  
+  <p>
+    Kode validasi kartu 
+    <popup-info
+      img="https://raw.githubusercontent.com/dicodingacademy/a163-bfwd-labs/099-mutating-dom-custom-element/src/info-icon.png"
+      description="Card Validation Code (CVC) Anda adalah fitur keamanan tambahan - ada di 3 atau 4 nomor terakhir pada sisi belakang kartu Anda."
+    ></popup-info>
+  </p>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

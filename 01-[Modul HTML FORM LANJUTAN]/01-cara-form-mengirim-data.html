@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan 1: Cara Form Mengirim Data</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; max-width: 600px; }
+    h2 { border-bottom: 2px solid #007bff; padding-bottom: 5px; }
+    form { background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 15px; }
+    label { display: inline-block; width: 120px; font-weight: bold; }
+    button { padding: 8px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background-color: #0056b3; }
+    .btn-secondary { background-color: #6c757d; }
+  </style>
+</head>
+<body>
+
+  <h1>Praktik: Mekanisme Form HTML</h1>
+  <p>Berkas ini mendemonstrasikan cara elemen <code>&lt;form&gt;</code> berinteraksi dengan server menggunakan kombinasi atribut method, action, dan enctype.</p>
+
+  <!-- LATIHAN 1: FORM GET -->
+  <h2>1. Form dengan Method GET</h2>
+  <p><i>Perhatikan URL di browser Anda saat menekan tombol Cari. Data input akan terlihat di URL (Query String).</i></p>
+  <!-- action="." artinya form akan dikirim ke halaman ini sendiri (untuk simulasi) -->
+  <form action="." method="GET">
+    <div class="form-group">
+      <label for="keyword">Kata Kunci:</label>
+      <input type="text" id="keyword" name="q" placeholder="Cari sesuatu...">
+    </div>
+    <button type="submit">Cari (GET)</button>
+  </form>
+
+  <!-- LATIHAN 2: FORM POST (DATA RAHASIA) -->
+  <h2>2. Form dengan Method POST</h2>
+  <p><i>Data tidak akan terlihat di URL, cocok untuk mengirim informasi rahasia seperti password.</i></p>
+  <form action="." method="POST">
+    <div class="form-group">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username">
+    </div>
+    <div class="form-group">
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password">
+    </div>
+    <button type="submit">Login (POST)</button>
+    
+    <!-- Contoh tombol non-submit (hanya untuk aksi JavaScript) -->
+    <button type="button" class="btn-secondary" onclick="alert('Ini hanya tombol biasa, tidak mengirim form!')">Tombol Biasa</button>
+  </form>
+
+  <!-- LATIHAN 3: FORM POST DENGAN MULTIPART/FORM-DATA (UPLOAD BERKAS) -->
+  <h2>3. Form Upload Berkas (File)</h2>
+  <p><i>Wajib menggunakan method POST dan enctype multipart/form-data.</i></p>
+  <form action="." method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label for="profile_pic">Foto Profil:</label>
+      <!-- Input untuk menerima berkas -->
+      <input type="file" id="profile_pic" name="foto" accept="image/*">
+    </div>
+    <button type="submit">Unggah Berkas</button>
+
+    <!-- Overriding form action melalui tombol -->
+    <button type="submit" formmethod="POST" formaction="https://httpbin.org/post" class="btn-secondary">
+      Kirim ke Server Eksternal (API Dummy)
+    </button>
+  </form>
+
+</body>
+</html>

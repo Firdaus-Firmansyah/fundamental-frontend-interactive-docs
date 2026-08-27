@@ -1,0 +1,61 @@
+:root {
+  --bg-color: #1a1a2e;
+  --panel-bg: #16213e;
+  --text-main: #e94560;
+  --text-sub: #a2a8d3;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.clock-container {
+  background-color: var(--panel-bg);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  width: 400px;
+}
+
+h1 {
+  color: white;
+  margin-top: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 30px;
+}
+
+.clock {
+  font-size: 4rem;
+  font-weight: bold;
+  color: var(--text-main);
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+  margin-bottom: 10px;
+}
+
+.date {
+  font-size: 1.2rem;
+  color: var(--text-sub);
+  margin-bottom: 30px;
+}
+
+.footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.footer strong {
+  color: #aaa;
+}

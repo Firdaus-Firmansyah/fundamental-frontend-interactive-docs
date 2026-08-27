@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan: Grid Template Area</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      padding: 20px 0;
+      margin: 0;
+    }
+
+    .info-text {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* =========================================
+       1. ALIAS / NAMA AREA PADA GRID ITEM
+       ========================================= */
+    header {
+      grid-area: header;
+      background-color: #ffaa85;
+    }
+    
+    main {
+      grid-area: content;
+      background-color: #b3e5fc;
+    }
+    
+    aside {
+      grid-area: sidebar;
+      background-color: #aed581;
+    }
+    
+    footer {
+      grid-area: footer;
+      background-color: #e0e0e0;
+    }
+
+    /* Penataan Dasar Kotak Konten */
+    header, main, aside, footer {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border: 1px solid #ccc;
+    }
+
+    /* =========================================
+       2. MENGGAMBAR DENAH DI GRID CONTAINER
+       ========================================= */
+    .grid {
+      display: grid;
+      
+      /* Cetak 4 Kolom */
+      grid-template-columns: repeat(4, 1fr);
+      /* Cetak 3 Baris */
+      grid-template-rows: 100px 300px 80px;
+      
+      /* [EDUKASI] MENGGAMBAR DENAH! 
+         Header memakan 4 kolom penuh.
+         Content memakan 3 kolom pertama, Sidebar di ujung kanan.
+         Footer memakan 3 kolom, dan sengaja 1 sel dikosongkan dengan titik (.)
+      */
+      grid-template-areas:
+        "header  header  header  header"
+        "content content content sidebar"
+        "footer  footer  footer  .......";
+      
+      /* Ruang kosong antar sekat */
+      gap: 10px;
+      padding: 10px;
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: white;
+    }
+
+    /* =========================================
+       3. RESPONSIVE DESIGN (UBAH DENAH SAJA)
+       ========================================= */
+    @media (max-width: 600px) {
+      .grid {
+        /* Di HP, cukup 1 kolom */
+        grid-template-columns: 1fr;
+        /* Tinggi baris disesuaikan konten */
+        grid-template-rows: auto;
+        
+        /* [EDUKASI] Denah berubah total! Semua tumpuk ke bawah */
+        grid-template-areas:
+          "header"
+          "content"
+          "sidebar"
+          "footer";
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <h2>Latihan: Menggambar Layout dengan <code>grid-template-areas</code></h2>
+  <p class="info-text">Ubah ukuran <i>browser</i> Anda menjadi seperti layar HP, perhatikan bagaimana <i>layout</i> menyusun ulang posisinya dengan sangat rapi!</p>
+
+  <div class="grid">
+    <header>
+      Header Content
+    </header>
+
+    <main>
+      Main Content
+    </main>
+
+    <aside>
+      Side Content
+    </aside>
+
+    <footer>
+      Footer Content
+    </footer>
+  </div>
+
+</body>
+</html>

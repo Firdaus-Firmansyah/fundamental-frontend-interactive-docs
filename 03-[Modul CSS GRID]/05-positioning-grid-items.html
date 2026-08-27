@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan: Mengatur Posisi Grid Item</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+      background-color: #f4f4f9;
+    }
+
+    h2, h3 {
+      text-align: center;
+      color: #333;
+    }
+
+    .demo-section {
+      margin-bottom: 50px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      display: grid;
+      /* Membuat 4 kolom (tiap kolom 1fr) */
+      grid-template-columns: repeat(4, 1fr);
+      /* Membuat 3 baris (tiap baris 100px) */
+      grid-template-rows: repeat(3, 100px);
+      gap: 10px;
+      background-color: #ddd;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .box {
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .box code {
+      background: rgba(0,0,0,0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 5px;
+      font-size: 0.8em;
+    }
+
+    /* Warna */
+    .box1 { background-color: #ff6b6b; }
+    .box2 { background-color: #4ecdc4; }
+    .box3 { background-color: #45b7d1; }
+    .box4 { background-color: #f7b731; }
+    .box5 { background-color: #a55eea; }
+
+    /* =========================================
+       1. MENGATUR POSISI DENGAN NOMOR GRID LINE
+       ========================================= */
+    .grid-line-positioning .box1 {
+      /* [EDUKASI] Mulai dari kolom 1, berakhir SEBELUM kolom 4 (memakan kolom 1, 2, 3) */
+      grid-column-start: 1;
+      grid-column-end: 4;
+    }
+
+    .grid-line-positioning .box2 {
+      /* [EDUKASI] Mulai dari kolom 4, berakhir di kolom 5. Dan makan baris 1 sampai SEBELUM baris 3 */
+      grid-column-start: 4;
+      grid-column-end: 5;
+      grid-row-start: 1;
+      grid-row-end: 3;
+    }
+
+    .grid-line-positioning .box3 {
+      /* [EDUKASI] Posisi default (otomatis masuk ke ruang kosong) */
+    }
+
+    /* =========================================
+       2. MENGATUR POSISI DENGAN KEYWORD SPAN
+       ========================================= */
+    .span-positioning .box1 {
+      /* [EDUKASI] Mulai dari mana saja, bentangkan selebar 3 kolom */
+      grid-column-end: span 3;
+    }
+
+    .span-positioning .box2 {
+      /* [EDUKASI] Bentangkan setinggi 2 baris ke bawah */
+      grid-row-end: span 2;
+    }
+
+    .span-positioning .box4 {
+      /* [EDUKASI] Bentangkan 2 kolom */
+      grid-column-end: span 2;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h2>Latihan: Mengatur Posisi Grid Item (Sang Anak)</h2>
+
+  <!-- DEMO GRID LINE -->
+  <section class="demo-section">
+    <h3>1. Penempatan menggunakan <i>Grid Line Number</i></h3>
+    <p style="text-align: center;">Menggunakan properti <code>grid-column-start / end</code> dan <code>grid-row-start / end</code></p>
+    
+    <div class="container grid-line-positioning">
+      <div class="box box1">
+        Kotak 1
+        <code>col-start: 1; col-end: 4;</code>
+      </div>
+      <div class="box box2">
+        Kotak 2
+        <code>col-start: 4; col-end: 5;<br>row-start: 1; row-end: 3;</code>
+      </div>
+      <div class="box box3">Kotak 3</div>
+      <div class="box box4">Kotak 4</div>
+      <div class="box box5">Kotak 5</div>
+    </div>
+  </section>
+
+  <!-- DEMO KEYWORD SPAN -->
+  <section class="demo-section">
+    <h3>2. Penempatan menggunakan <i>Keyword</i> <code>span</code></h3>
+    <p style="text-align: center;">Lebih praktis! Kita hanya menyebutkan seberapa panjang (span) kotak direntangkan.</p>
+    
+    <div class="container span-positioning">
+      <div class="box box1">
+        Kotak 1
+        <code>col-end: span 3;</code>
+      </div>
+      <div class="box box2">
+        Kotak 2
+        <code>row-end: span 2;</code>
+      </div>
+      <div class="box box3">Kotak 3</div>
+      <div class="box box4">
+        Kotak 4
+        <code>col-end: span 2;</code>
+      </div>
+      <div class="box box5">Kotak 5</div>
+    </div>
+  </section>
+
+</body>
+</html>

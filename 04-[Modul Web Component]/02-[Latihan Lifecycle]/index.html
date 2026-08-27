@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Latihan 2: Lifecycle Web Component</title>
+    <style>
+      body { font-family: sans-serif; padding: 20px; }
+      button { padding: 10px; margin-right: 10px; cursor: pointer; }
+      .container { margin-top: 20px; }
+    </style>
+  </head>
+  <body>
+    <!-- Memanggil Custom Element -->
+    <awesome-component></awesome-component>
+
+    <div class="container">
+      <button id="changeColor">Ubah Atribut Color</button>
+      <button id="changeSize">Ubah Atribut Size</button>
+      <button id="removeElement">Hilangkan Elemen</button>
+    </div>
+
+    <!-- Gunakan type module karena menggunakan import -->
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan 7: Styling Form (CSS)</title>
+  <style>
+    /* 1. Global Reset & Body Styling */
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      margin: 20px; 
+      background-color: #f0f4f8; 
+      display: flex;
+      justify-content: center;
+    }
+    
+    .form-container {
+      background-color: #ffffff; 
+      padding: 30px; 
+      border-radius: 12px; 
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h2 { color: #1e3a8a; margin-top: 0; text-align: center; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; color: #334155; }
+
+    /* 
+       2. Readability & Border Reset
+       Mengatur ulang font-size menjadi 1rem (16px) agar terbaca jelas,
+       serta menyamaratakan border agar konsisten di semua browser (termasuk Safari).
+    */
+    input[type="text"], input[type="email"], select {
+      width: 100%; 
+      padding: 12px; 
+      font-size: 1rem; /* Mencegah zoom otomatis di iPhone/iOS */
+      border: 2px solid #cbd5e1; 
+      border-radius: 6px; 
+      box-sizing: border-box;
+      transition: all 0.2s ease;
+      background-color: #f8fafc;
+    }
+
+    /* 
+       3. Fokus yang Jelas (:focus-visible)
+       Berbeda dengan :focus biasa, :focus-visible menjamin garis muncul utamanya saat user menekan tombol TAB.
+    */
+    input:focus-visible, select:focus-visible {
+      outline: none; /* Hilangkan garis biru bawaan browser */
+      border-color: #3b82f6; /* Warna border biru kustom */
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); /* Efek cahaya biru/Glow */
+    }
+
+    /* 
+       4. Status Invalid (:user-invalid)
+       :user-invalid JAUH LEBIH BAIK daripada :invalid karena ia baru akan menjadi merah SETELAH user mengetik/berinteraksi.
+    */
+    input:user-invalid {
+      border-color: #ef4444; /* Merah terang */
+      background-color: #fef2f2;
+    }
+    input:user-valid {
+      border-color: #10b981; /* Hijau sukses */
+    }
+
+    /* 
+       5. Accent Color (Mengubah Warna Bawaan Radio/Checkbox/Range)
+       Hanya dengan satu baris, warna bawaan biru/hijau browser diubah menjadi ungu!
+    */
+    .accent-custom {
+      accent-color: #8b5cf6; /* Ungu */
+      width: 20px; height: 20px; vertical-align: middle; cursor: pointer;
+    }
+
+    .radio-label { font-weight: normal; margin-right: 15px; cursor: pointer; }
+
+    /* 
+       6. Appearance: none (Menghapus wujud UI bawaan sistem)
+       Bermanfaat jika kita ingin mendesain ulang bentuk dropdown atau input warna.
+    */
+    .custom-select {
+      appearance: none; /* Hilangkan panah dropdown bawaan browser */
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 10px center; /* Letakkan ikon panah custom di sebelah kanan */
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%; padding: 14px; background-color: #1e3a8a; color: white; border: none; 
+      border-radius: 6px; font-size: 1rem; cursor: pointer; font-weight: bold; transition: background 0.3s;
+    }
+    button:hover { background-color: #1e40af; }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Styling UI Form CSS</h2>
+
+    <form action="#" method="POST">
+      
+      <!-- Font Size 1rem & focus-visible -->
+      <div class="form-group">
+        <label for="nama">Nama Lengkap (1rem & focus-visible):</label>
+        <input type="text" id="nama" name="nama" required placeholder="Coba klik (Tab) ke sini...">
+      </div>
+
+      <!-- :user-invalid -->
+      <div class="form-group">
+        <label for="email">Alamat Email (:user-invalid):</label>
+        <input type="email" id="email" name="email" required placeholder="Ketik format yang salah...">
+      </div>
+
+      <!-- Accent Color -->
+      <div class="form-group">
+        <label>Pilih Tema Warna (accent-color):</label>
+        <label class="radio-label"><input type="radio" name="tema" value="gelap" class="accent-custom"> Gelap</label>
+        <label class="radio-label"><input type="radio" name="tema" value="terang" class="accent-custom" checked> Terang</label>
+      </div>
+
+      <div class="form-group">
+        <label>Tingkat Volume (accent-color):</label>
+        <!-- Range slider juga akan mengikuti accent-color -->
+        <input type="range" min="0" max="100" value="70" style="width: 100%;" class="accent-custom">
+      </div>
+
+      <!-- Appearance: none -->
+      <div class="form-group">
+        <label for="role">Profesi (appearance: none):</label>
+        <select id="role" name="role" class="custom-select" required>
+          <option value="" disabled selected>Pilih Profesi (Panah Kustom)</option>
+          <option value="fe">Front-End Developer</option>
+          <option value="be">Back-End Developer</option>
+          <option value="ui">UI/UX Designer</option>
+        </select>
+      </div>
+
+      <button type="submit">Kirim Data</button>
+    </form>
+  </div>
+
+</body>
+</html>

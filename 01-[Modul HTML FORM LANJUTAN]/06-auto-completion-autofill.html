@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan 6: Auto Completion (Autofill)</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; max-width: 500px; background-color: #f5f6fa; }
+    h1 { color: #8e44ad; border-bottom: 2px solid #9b59b6; padding-bottom: 10px; }
+    form { background-color: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px; }
+    .form-group { margin-bottom: 20px; }
+    
+    label { display: block; margin-bottom: 5px; font-weight: bold; color: #2c3e50; }
+    input[type="text"], input[type="email"], input[type="tel"] {
+      width: 100%; padding: 10px; border: 1px solid #bdc3c7; border-radius: 4px; box-sizing: border-box; font-size: 16px;
+    }
+    input:focus { outline: none; border-color: #9b59b6; box-shadow: 0 0 5px rgba(155, 89, 182, 0.5); }
+    
+    .note { font-size: 13px; color: #7f8c8d; font-style: italic; margin-bottom: 15px; display: block; }
+    
+    button {
+      width: 100%; padding: 12px; background-color: #8e44ad; color: white; border: none; 
+      border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold;
+    }
+    button:hover { background-color: #732d91; }
+  </style>
+</head>
+<body>
+
+  <h1>Praktik: Autofill Browser</h1>
+  <p style="font-size: 14px; color: #34495e;">Klik ke dalam kotak input di bawah ini. Jika browser Anda sudah memiliki riwayat data, ia akan memberikan saran pengisian otomatis (Autofill) berkat atribut sakti <code>autocomplete</code>.</p>
+
+  <!-- FORM 1: Menggunakan Autofill -->
+  <form action="#" method="POST">
+    <h3>Data Diri (Dengan Autofill)</h3>
+    <span class="note">Browser akan mengenali dan menyarankan isi form ini.</span>
+    
+    <div class="form-group">
+      <label for="nama_lengkap">Nama Lengkap:</label>
+      <input type="text" id="nama_lengkap" name="nama" autocomplete="name" placeholder="Mulai ketik nama...">
+    </div>
+
+    <div class="form-group">
+      <label for="email_pribadi">Email Pribadi:</label>
+      <input type="email" id="email_pribadi" name="email" autocomplete="email" placeholder="contoh@email.com">
+    </div>
+
+    <div class="form-group">
+      <label for="telepon">Nomor Telepon:</label>
+      <input type="tel" id="telepon" name="telepon" autocomplete="tel" placeholder="08123456789">
+    </div>
+
+    <button type="submit">Simpan & Ingat Data</button>
+  </form>
+
+
+  <!-- FORM 2: Mematikan Autofill -->
+  <!-- Dengan autocomplete="off", browser diinstruksikan untuk TIDAK memunculkan riwayat masa lalu (cocok untuk data sensitif atau form pencarian dinamis) -->
+  <form action="#" method="POST" autocomplete="off">
+    <h3>Rahasia (Autofill Dimatikan)</h3>
+    <span class="note">Meskipun Anda sudah pernah mengisi ini, browser tidak akan memberikan saran karena ada atribut <code>autocomplete="off"</code>.</span>
+
+    <div class="form-group">
+      <label for="kode_rahasia">Kode Rahasia / PIN:</label>
+      <input type="text" id="kode_rahasia" name="pin" placeholder="Masukkan PIN 6 Digit...">
+    </div>
+
+    <button type="button" style="background-color: #e74c3c;">Proses Transaksi</button>
+  </form>
+
+</body>
+</html>

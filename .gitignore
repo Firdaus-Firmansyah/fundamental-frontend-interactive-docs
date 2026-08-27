@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build artifacts (kecuali dist yang dibutuhkan untuk iframe)
+# dist/ -- JANGAN ignore, dibutuhkan untuk live preview
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# ZIP files
+*.zip
+
+# IDE
+.vscode/
+.idea/
+
+# PowerShell scripts
+*.ps1

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Lab: Fundamental Front-End Web Development</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="mobile-header">
+    <h1>FRONTLINE LAB</h1>
+    <button id="menuToggle">☰ MENU</button>
+  </header>
+
+  <div class="layout-wrapper">
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>🔥 FRONTLINE LAB</h2>
+        <p>Interactive Docs & Practicum</p>
+      </div>
+      <nav id="toc">
+        <ul>
+          <li><a href="#modul-01">01. Form Lanjutan</a></li>
+          <li><a href="#modul-02">02. Club Finder</a></li>
+          <li><a href="#modul-03">03. CSS Grid</a></li>
+          <li><a href="#modul-04">04. Web Component</a></li>
+          <li><a href="#modul-05">05. Submission 1 (Notes v1)</a></li>
+          <li><a href="#modul-06">06. Package Manager NPM</a></li>
+          <li><a href="#modul-07">07. Module Bundler Webpack</a></li>
+          <li><a href="#modul-08">08. Studi Kasus Webpack</a></li>
+          <li><a href="#modul-09">09. Async JS & Fetch API</a></li>
+          <li><a href="#modul-10">10. Submission 2 (Notes API)</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Interactive Docs by Firdaus<br>CC 2026 3.0 DBS Foundation</p>
+      </div>
+    </aside>
+
+    <main class="content">
+      
+      <section class="hero-section">
+        <h1 class="glitch-text">INTERACTIVE LAB: <br>FRONT-END FUNDAMENTALS</h1>
+        <p class="hero-desc">Portal dokumentasi interaktif. Baca analisa mendalam, bedah source code, dan <strong>uji langsung (praktikum)</strong> setiap modul di dalam browser.</p>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- MODUL 01: HTML FORM LANJUTAN                                     -->
+      <!-- ================================================================ -->
+      <article id="modul-01" class="journal-card pink">
+        <div class="card-header">
+          <span class="badge">MODUL 01</span>
+          <h2>HTML Form Lanjutan & Validasi</h2>
+          <div class="tab-nav">
+            <button class="tab-btn active" data-target="m01-teori">📖 Teori & Analisa</button>
+            <button class="tab-btn" data-target="m01-praktikum">🧪 Live Praktikum</button>
+            <button class="tab-btn" data-target="m01-kode">💻 Source Code</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <!-- TAB: TEORI -->
+          <div id="m01-teori" class="tab-panel active">
+            <h3>Dokumentasi Proyek: Validasi Form Modern</h3>
+            <p>Modul ini berisi <strong>9 file latihan HTML</strong> yang masing-masing mendalami aspek berbeda dari pembuatan form modern:</p>
+            <ul class="brutal-list">
+              <li><strong>01-cara-form-mengirim-data.html</strong> — Memahami mekanisme GET vs POST dan bagaimana browser mengemas data form ke dalam query string atau request body.</li>
+              <li><strong>02-pendalaman-form-field.html</strong> — Eksplorasi input type khusus: <code>date</code>, <code>color</code>, <code>range</code>, <code>number</code>, <code>tel</code>, <code>email</code>.</li>
+              <li><strong>03-pendalaman-atribut-form.html</strong> — Atribut <code>required</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code>, <code>placeholder</code>.</li>
+              <li><strong>04-validasi-bawaan-html.html</strong> — Validasi otomatis bawaan browser (Constraint Validation API).</li>
+              <li><strong>05-custom-validation-js.html</strong> — Membuat pesan error kustom secara realtime menggunakan JavaScript + <code>ValidityState</code>.</li>
+              <li><strong>06-auto-completion-autofill.html</strong> — Fitur autocomplete browser dan atribut <code>autocomplete</code>.</li>
+              <li><strong>07-styling-form-css.html</strong> — Pseudo-class CSS <code>:valid</code>, <code>:invalid</code>, <code>:focus</code> untuk memberi visual feedback.</li>
+              <li><strong>08-javascript-form-lanjutan.html</strong> — Mengakses form via DOM, <code>FormData</code> API, dan menangani submit secara async.</li>
+              <li><strong>09-best-practice-form.html</strong> — Rangkuman best practice: aksesibilitas, labelling, dan UX form.</li>
+            </ul>
+            <p class="highlight"><strong>Problem Solving:</strong> Kenapa validasi sisi klien penting? Karena mengurangi round-trip ke server. User mendapat feedback instan. Tapi ingat: validasi klien bisa di-bypass! Jadi HARUS ada validasi server juga. Ini pelajaran arsitektur keamanan yang fundamental.</p>
+          </div>
+
+          <!-- TAB: PRAKTIKUM -->
+          <div id="m01-praktikum" class="tab-panel">
+            <h3>🧪 Praktikum: Custom Validation (JavaScript)</h3>
+            <p>Coba isi form di bawah ini dengan data yang salah (username terlalu pendek, kode pos bukan 5 digit). Perhatikan pesan error kustom muncul secara <strong>realtime</strong> saat Anda mengetik.</p>
+            <div class="brutal-window">
+              <div class="window-bar">
+                <span>05-custom-validation-js.html</span>
+                <div class="window-controls"><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span></div>
+              </div>
+              <iframe src="../01-[Modul HTML FORM LANJUTAN]/05-custom-validation-js.html" class="brutal-iframe"></iframe>
+            </div>
+            <h3 style="margin-top:30px;">🧪 Praktikum: Styling Form dengan CSS</h3>
+            <p>Perhatikan bagaimana warna border berubah hijau/merah secara otomatis berdasarkan validitas input.</p>
+            <div class="brutal-window">
+              <div class="window-bar">
+                <span>07-styling-form-css.html</span>
+                <div class="window-controls"><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span></div>
+              </div>
+              <iframe src="../01-[Modul HTML FORM LANJUTAN]/07-styling-form-css.html" class="brutal-iframe"></iframe>
+            </div>
+          </div>
+
+          <!-- TAB: KODE -->
+          <div id="m01-kode" class="tab-panel">
+            <h3>💻 Bedah Kode: Custom Validation dengan ValidityState</h3>
+            <p>Ini adalah inti dari validasi kustom. Kita memanfaatkan <code>validity</code> property bawaan browser, lalu menerjemahkan error bawaannya ke bahasa Indonesia:</p>
+            <pre class="brutal-code"><code>// Fungsi validasi realtime
+function validateInput(inputElement, errorElement) {
+  const validity = inputElement.validity;
+
+  if (validity.valueMissing) {
+    errorElement.textContent = '⚠️ Field ini wajib diisi!';
+  } else if (validity.tooShort) {
+    errorElement.textContent = 
+      `⚠️ Minimal ${inputElement.minLength} karakter 
+       (sekarang: ${inputElement.value.length})`;
+  } else if (validity.patternMismatch) {
+    errorElement.textContent = '⚠️ Format tidak sesuai pola!';
+  } else {
+    errorElement.textContent = ''; // Valid, hapus pesan error
+  }
+}
+
+// Pasang event listener realtime
+inputElement.addEventListener('input', () => {
+  validateInput(inputElement, errorElement);
+});</code></pre>
+            <p class="highlight"><strong>Kenapa penting?</strong> Dengan menguasai <code>ValidityState</code>, kita bisa membuat UX form yang sangat profesional — pesan error yang jelas, berbahasa lokal, dan muncul SAAT user mengetik (bukan setelah submit).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- MODUL 02: STUDI KASUS CLUB FINDER                               -->
+      <!-- ================================================================ -->
+      <article id="modul-02" class="journal-card yellow">
+        <div class="card-header">
+          <span class="badge">MODUL 02</span>
+          <h2>Studi Kasus: Club Finder</h2>
+          <div class="tab-nav">
+            <button class="tab-btn active" data-target="m02-teori">📖 Teori & Analisa</button>
+            <button class="tab-btn" data-target="m02-praktikum">🧪 Live Praktikum</button>
+            <button class="tab-btn" data-target="m02-kode">💻 Source Code</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="m02-teori" class="tab-panel active">
+            <h3>Dokumentasi Proyek: Arsitektur Modular Vanilla JS</h3>
+            <p>Aplikasi pencarian klub sepak bola ini adalah latihan pertama untuk menerapkan prinsip <strong>Separation of Concerns</strong>. Alih-alih menulis semua logika dalam satu file, proyek ini memisahkan:</p>
+            <ul class="brutal-list">
+              <li><code>src/script/data/data-source.js</code> — Class <code>DataSource</code> yang bertanggung jawab mencari data klub (menggunakan Promise).</li>
+              <li><code>src/script/view/main.js</code> — Mengelola tampilan UI (render hasil pencarian ke DOM).</li>
+              <li><code>src/script/utils.js</code> — Fungsi utilitas yang bisa dipakai ulang.</li>
+              <li><code>src/app.js</code> — Entry point yang menginisialisasi seluruh aplikasi.</li>
+            </ul>
+            <p class="highlight"><strong>Mengapa ini penting?</strong> Dalam proyek skala besar, kode monolitik (satu file) akan mustahil di-maintain. Dengan memisahkan layer Data dan View, kita bisa mengganti sumber data (dari array statis ke API) tanpa menyentuh kode UI sama sekali.</p>
+          </div>
+
+          <div id="m02-praktikum" class="tab-panel">
+            <h3>🧪 Praktikum: Club Finder App</h3>
+            <p>Coba ketikkan nama klub sepak bola (contoh: "Arsenal", "Chelsea", "Madrid"). Perhatikan bagaimana <code>DataSource</code> memfilter data dan mengembalikan hasilnya.</p>
+            <div class="brutal-window">
+              <div class="window-bar">
+                <span>Club Finder App — Vanilla JS + ES6 Modules</span>
+                <div class="window-controls"><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span></div>
+              </div>
+              <iframe src="../02-[Studi Kasus Club Finder]/index.html" class="brutal-iframe"></iframe>
+            </div>
+          </div>
+
+          <div id="m02-kode" class="tab-panel">
+            <h3>💻 Bedah Kode: DataSource (Promise Pattern)</h3>
+            <p>Perhatikan bagaimana pencarian data dibungkus dalam <code>Promise</code>. Ini adalah fondasi sebelum belajar <code>async/await</code> di modul selanjutnya.</p>
+            <pre class="brutal-code"><code>// data-source.js — Abstraksi layer data
+class DataSource {
+  static searchClub(keyword) {
+    return new Promise((resolve, reject) => {
+      const filteredClubs = clubs.filter(
+        (club) => club.name.toUpperCase()
+          .includes(keyword.toUpperCase())
+      );
+
+      if (filteredClubs.length) {
+        resolve(filteredClubs);
+      } else {
+        reject(`"${keyword}" tidak ditemukan.`);
+      }
+    });
+  }
+}
+export default DataSource;
+
+// main.js — Layer View (UI)
+const onButtonSearchClicked = () => {
+  DataSource.searchClub(searchElement.value)
+    .then(renderResult)    // Berhasil → tampilkan
+    .catch(fallbackResult); // Gagal → tampilkan pesan
+};</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- MODUL 03: CSS GRID                                               -->
+      <!-- ================================================================ -->
+      <article id="modul-03" class="journal-card green">
+        <div class="card-header">
+          <span class="badge">MODUL 03</span>
+          <h2>CSS Grid: Layout 2 Dimensi</h2>
+          <div class="tab-nav">
+            <button class="tab-btn active" data-target="m03-teori">📖 Teori & Analisa</button>
+            <button class="tab-btn" data-target="m03-praktikum">🧪 Live Praktikum</button>
+            <button class="tab-btn" data-target="m03-kode">💻 Source Code</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="m03-teori" class="tab-panel active">
+            <h3>Dokumentasi: Evolusi dari Float ke Grid</h3>
+            <p>Modul ini berisi <strong>7 file latihan</strong> dan 1 proyek praktik (Belajar Alfabet) yang mengajarkan sistem layout 2 dimensi paling powerful di CSS modern.</p>
+            <ul class="brutal-list">
+              <li><strong>01-flexbox-vs-grid.html</strong> — Kapan pakai Flexbox (1D) vs Grid (2D)? Jawaban singkat: Grid untuk layout halaman utama, Flexbox untuk komponen di dalamnya.</li>
+              <li><strong>02-[Latihan Belajar Alfabet]</strong> — Proyek praktik menyusun kartu huruf A-Z menggunakan Grid.</li>
+              <li><strong>03-column-row-sizing.html</strong> — Mengatur ukuran kolom/baris: <code>fr</code>, <code>px</code>, <code>auto</code>.</li>
+              <li><strong>04-special-functions.html</strong> — <code>repeat()</code>, <code>minmax()</code>, <code>auto-fill</code>, <code>auto-fit</code>.</li>
+              <li><strong>05-positioning-grid-items.html</strong> — <code>grid-column</code>, <code>grid-row</code>, spanning.</li>
+              <li><strong>06-grid-template-area.html</strong> — Menggambar layout di CSS! <code>"header header" "sidebar main" "footer footer"</code>.</li>
+              <li><strong>07-grid-alignment.html</strong> — <code>justify-items</code>, <code>align-items</code>, <code>place-content</code>.</li>
+            </ul>
+            <p class="highlight"><strong>Problem Solving:</strong> Sebelum Grid, developer menderita menggunakan <code>float</code> + <code>clearfix</code> untuk layout kolom. Hasilnya rapuh dan sulit di-maintain. CSS Grid menyelesaikan ini dengan satu deklarasi: <code>display: grid</code> + <code>grid-template-columns</code>. Layout 12-kolom yang dulu butuh framework (Bootstrap), sekarang cukup 2 baris CSS.</p>
+          </div>
+
+          <div id="m03-praktikum" class="tab-panel">
+            <h3>🧪 Praktikum: Grid Template Areas</h3>
+            <p>Lihat bagaimana layout kompleks (header, sidebar, content, footer) bisa dibangun hanya dengan "menggambar" di CSS.</p>
+            <div class="brutal-window">
+              <div class="window-bar">
+                <span>06-grid-template-area.html</span>
+                <div class="window-controls"><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span></div>
+              </div>
+              <iframe src="../03-[Modul CSS GRID]/06-grid-template-area.html" class="brutal-iframe"></iframe>
+            </div>
+            <h3 style="margin-top:30px;">🧪 Praktikum: Grid Alignment</h3>
+            <p>Eksperimen penempatan item di dalam container Grid (justify, align, place).</p>
+            <div class="brutal-window">
+              <div class="window-bar">
+                <span>07-grid-alignment.html</span>
+                <div class="window-controls"><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span></div>
+              </div>
+              <iframe src="../03-[Modul CSS GRID]/07-grid-alignment.html" class="brutal-iframe"></iframe>
+            </div>
+          </div>
+
+          <div id="m03-kode" class="tab-panel">
+            <h3>💻 Bedah Kode: Grid Template Areas</h3>
+            <pre class="brutal-code"><code>/* Cara "menggambar" layout dengan CSS Grid */
+.container {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 60px 1fr 50px;
+  grid-template-areas:
+    "header  header"
+    "sidebar content"
+    "footer  footer";
+  min-height: 100vh;
+}
+
+.header  { grid-area: header;  }
+.sidebar { grid-area: sidebar; }
+.content { grid-area: content; }
+.footer  { grid-area: footer;  }
+
+/* Responsif: di mobile, ubah jadi 1 kolom */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "content"
+      "sidebar"
+      "footer";
+  }
+}</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- MODUL 04: WEB COMPONENT                                          -->
+      <!-- ================================================================ -->
+      <article id="modul-04" class="journal-card blue">
+        <div class="card-header">
+          <span class="badge">MODUL 04</span>
+          <h2>Web Components & Shadow DOM</h2>
+          <div class="tab-nav">
+            <button class="tab-btn active" data-target="m04-teori">📖 Teori & Analisa</button>
+            <button class="tab-btn" data-target="m04-praktikum">🧪 Live Praktikum</button>
+            <button class="tab-btn" data-target="m04-kode">💻 Source Code</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="m04-teori" class="tab-panel active">
+            <h3>Dokumentasi: 10 Latihan Web Component</h3>
+            <p>Modul terbesar dengan <strong>10 sub-latihan progresif</strong> yang membawa kita dari nol sampai mahir:</p>
+            <ul class="brutal-list">
+              <li><strong>01-Image Figure</strong> — Membuat custom element pertama: komponen gambar dengan caption.</li>
+              <li><strong>02-Lifecycle</strong> — Memahami <code>constructor()</code>, <code>connectedCallback()</code>, <code>disconnectedCallback()</code>, <code>attributeChangedCallback()</code>.</li>
+              <li><strong>03-Custom Attribute</strong> — Menerima data dari atribut HTML kustom dan merender konten dinamis.</li>
+              <li><strong>04-Nested Custom Element</strong> — Menyusun custom element di dalam custom element lain (Parent-Child).</li>
+              <li><strong>05-Shadow DOM Dasar</strong> — Pertama kali memasang <code>attachShadow({mode: 'open'})</code>.</li>
+              <li><strong>06-Shadow DOM di Custom Element</strong> — Enkapsulasi CSS total: style di dalam Shadow DOM tidak bocor keluar.</li>
+              <li><strong>07-Slot Element</strong> — Menyisipkan konten dari luar ke dalam template Shadow DOM.</li>
+              <li><strong>08-Lanjutan Shadow DOM</strong> — Styling Shadow DOM lanjutan, <code>::slotted()</code>, <code>:host</code>.</li>
+              <li><strong>09-HTML Template</strong> — Menggunakan tag <code>&lt;template&gt;</code> yang tidak dirender sampai di-clone.</li>
+              <li><strong>10-Club Finder Web Component</strong> — Refactoring proyek Club Finder menggunakan Custom Elements.</li>
+            </ul>
+            <p class="highlight"><strong>Problem Solving:</strong> CSS bocor antar-komponen adalah mimpi buruk di proyek besar. Shadow DOM menyelesaikannya dengan membuat setiap komponen memiliki DOM dan stylesheet sendiri yang 100% terisolasi. Ini adalah pondasi yang sama dengan Virtual DOM di React — tapi bawaan browser!</p>
+          </div>
+
+          <div id="m04-praktikum" class="tab-panel">
+            <h3>🧪 Praktikum: Image Figure Custom Element</h3>
+            <p>Komponen gambar kustom pertama. Perhatikan bagaimana elemen <code>&lt;image-figure&gt;</code> merender gambar + caption.</p>
+            <div class="brutal-window">
+              <div class="window-bar">
+                <span>01-[Latihan Image Figure] / index.html</span>
+                <div class="window-controls"><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span></div>
+              </div>
+              <iframe src="../04-[Modul Web Component]/01-[Latihan Image Figure]/index.html" class="brutal-iframe"></iframe>
+            </div>
+            <h3 style="margin-top:30px;">🧪 Praktikum: Club Finder (Web Component Edition)</h3>
+            <p>Versi refactored dari Modul 02, kini menggunakan Custom Elements dan Shadow DOM.</p>
+            <div class="brutal-window">
+              <div class="window-bar">
+                <span>10-[Studi Kasus Club Finder Web Component] / index.html</span>
+                <div class="window-controls"><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span></div>
+              </div>
+              <iframe src="../04-[Modul Web Component]/10-[Studi Kasus Club Finder Web Component]/index.html" class="brutal-iframe"></iframe>
+            </div>
+          </div>
+
+          <div id="m04-kode" class="tab-panel">
+            <h3>💻 Bedah Kode: Lifecycle Custom Element</h3>
+            <pre class="brutal-code"><code>class AppBar extends HTMLElement {
+  constructor() {
+    super();
+    // Inisialisasi Shadow DOM (enkapsulasi penuh)
+    this.shadowDOM = this.attachShadow({ mode: 'open' });
+  }
+
+  // Dipanggil saat elemen ditambahkan ke DOM
+  connectedCallback() {
+    this.render();
+  }
+
+  render() {
+    this.shadowDOM.innerHTML = `
+      &lt;style&gt;
+        :host {
+          display: block;
+          width: 100%;
+          background: cornflowerblue;
+          color: white;
+        }
+        h2 { padding: 16px; margin: 0; }
+      &lt;/style&gt;
+      &lt;h2&gt;Club Finder&lt;/h2&gt;
+    `;
+  }
+}
+
+// Mendaftarkan tag kustom ke browser
+customElements.define('app-bar', AppBar);</code></pre>
+            <p class="highlight"><strong>Pola penting:</strong> <code>:host</code> di dalam Shadow DOM merujuk pada elemen kustom itu sendiri. Ini seperti <code>this</code> tapi untuk CSS. Tanpa <code>:host { display: block }</code>, custom element tidak akan memiliki dimensi!</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- MODUL 05: SUBMISSION PERTAMA                                     -->
+      <!-- ================================================================ -->
+      <article id="modul-05" class="journal-card orange">
+        <div class="card-header">
+          <span class="badge">MODUL 05</span>
+          <h2>Submission Pertama: Notes App V1</h2>
+          <div class="tab-nav">
+            <button class="tab-btn active" data-target="m05-teori">📖 Teori & Analisa</button>
+            <button class="tab-btn" data-target="m05-praktikum">🧪 Live Praktikum</button>
+            <button class="tab-btn" data-target="m05-kode">💻 Source Code</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="m05-teori" class="tab-panel active">
+            <h3>Dokumentasi Proyek: Arsitektur Notes App V1</h3>
+            <p>Proyek submission pertama ini mengintegrasikan semua materi dari Modul 01-04 ke dalam satu aplikasi utuh: <strong>Aplikasi Catatan Pribadi</strong>.</p>
+            <ul class="brutal-list">
+              <li><strong>Custom Elements</strong>: <code>&lt;app-bar&gt;</code>, <code>&lt;note-item&gt;</code> — Setiap komponen UI dibuat sebagai Web Component independen.</li>
+              <li><strong>Data Statis</strong>: Catatan disimpan dalam array JavaScript (belum ada API/localStorage).</li>
+              <li><strong>Form Input</strong>: Memanfaatkan validasi form dari Modul 01 untuk input judul dan isi catatan.</li>
+              <li><strong>CSS Grid/Flexbox</strong>: Layout responsif untuk menampilkan daftar catatan.</li>
+            </ul>
+            <p class="highlight"><strong>Problem Solving:</strong> Tantangan terbesar adalah komunikasi antar-komponen. Komponen anak (note-item) perlu memberitahu komponen induk (note-list) saat tombol hapus diklik. Solusinya: <code>CustomEvent</code> + <code>dispatchEvent()</code>. Ini adalah pola pub/sub yang fundamental di semua framework modern.</p>
+          </div>
+
+          <div id="m05-praktikum" class="tab-panel">
+            <h3>🧪 Praktikum: Notes App V1</h3>
+            <p>Coba tambahkan catatan baru, lihat daftar catatan, dan hapus catatan.</p>
+            <div class="brutal-window">
+              <div class="window-bar">
+                <span>Notes App V1 — Vanilla JS + Custom Elements</span>
+                <div class="window-controls"><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span></div>
+              </div>
+              <iframe src="../05-[Submission Proyek Pertama]/notes-app/index.html" class="brutal-iframe"></iframe>
+            </div>
+          </div>
+
+          <div id="m05-kode" class="tab-panel">
+            <h3>💻 Bedah Kode: Custom Event untuk Komunikasi Komponen</h3>
+            <pre class="brutal-code"><code>// Di dalam note-item.js (Komponen Anak)
+deleteButton.addEventListener('click', () => {
+  // Melempar event kustom ke atas (bubbles)
+  this.dispatchEvent(new CustomEvent('delete-note', {
+    detail: { id: this._note.id },
+    bubbles: true,
+    composed: true // Menembus Shadow DOM boundary
+  }));
+});
+
+// Di komponen induk (menangkap event)
+this.addEventListener('delete-note', (event) => {
+  const noteId = event.detail.id;
+  this._notes = this._notes.filter(n => n.id !== noteId);
+  this.render();
+});</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- MODUL 06: PACKAGE MANAGER NPM                                    -->
+      <!-- ================================================================ -->
+      <article id="modul-06" class="journal-card cyan">
+        <div class="card-header">
+          <span class="badge">MODUL 06</span>
+          <h2>Package Manager: NPM</h2>
+          <div class="tab-nav">
+            <button class="tab-btn active" data-target="m06-teori">📖 Teori & Analisa</button>
+            <button class="tab-btn" data-target="m06-kode">💻 Source Code</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="m06-teori" class="tab-panel active">
+            <h3>Dokumentasi: Ekosistem Node.js & NPM</h3>
+            <p>Titik balik besar! Kita meninggalkan cara lama (langsung buka HTML di browser) dan masuk ke dunia <strong>Node.js</strong> + <strong>NPM (Node Package Manager)</strong>.</p>
+            <ul class="brutal-list">
+              <li><strong>npm init</strong> — Membuat <code>package.json</code>, "KTP" dari sebuah proyek Node.js yang mencatat nama, versi, dependensi, dan script.</li>
+              <li><strong>npm install</strong> — Mengunduh package dari registry npm. Semua disimpan di folder <code>node_modules/</code> (yang TIDAK boleh di-upload ke Git!).</li>
+              <li><strong>dependencies vs devDependencies</strong> — <code>--save-dev</code> untuk tools yang hanya dipakai saat development (Webpack, ESLint), bukan saat production.</li>
+              <li><strong>npm scripts</strong> — Mendefinisikan perintah kustom di <code>package.json</code>: <code>"start"</code>, <code>"build"</code>, <code>"dev"</code>.</li>
+            </ul>
+            <p>Proyek latihan di modul ini: <strong>clock-app</strong> — Aplikasi jam sederhana yang menggunakan package eksternal dari NPM.</p>
+            <p class="highlight"><strong>Problem Solving:</strong> Kenapa <code>node_modules</code> tidak boleh di-push ke Git? Karena foldernya bisa berisi ratusan MB package! Cukup simpan <code>package.json</code> + <code>package-lock.json</code>, lalu developer lain tinggal jalankan <code>npm install</code> untuk mengunduh ulang semua dependensi yang sama persis.</p>
+          </div>
+
+          <div id="m06-kode" class="tab-panel">
+            <h3>💻 Bedah Kode: package.json</h3>
+            <pre class="brutal-code"><code>{
+  "name": "clock-app",
+  "version": "1.0.0",
+  "description": "Aplikasi jam menggunakan NPM packages",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",    // Auto-restart saat file berubah
+    "build": "webpack --mode production"
+  },
+  "dependencies": {
+    "moment": "^2.29.4"           // Library manipulasi tanggal
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"           // Tool dev: auto-restart server
+  }
+}</code></pre>
+            <p class="highlight"><strong>Tip:</strong> Simbol <code>^</code> di depan versi artinya "compatible with". <code>^2.29.4</code> akan meng-install versi 2.x.x terbaru tapi tidak 3.x.x. Ini menjaga kestabilan tanpa menolak patch/bugfix.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- MODUL 07: MODULE BUNDLER WEBPACK                                 -->
+      <!-- ================================================================ -->
+      <article id="modul-07" class="journal-card pink">
+        <div class="card-header">
+          <span class="badge">MODUL 07</span>
+          <h2>Module Bundler: Webpack</h2>
+          <div class="tab-nav">
+            <button class="tab-btn active" data-target="m07-teori">📖 Teori & Analisa</button>
+            <button class="tab-btn" data-target="m07-kode">💻 Source Code</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="m07-teori" class="tab-panel active">
+            <h3>Dokumentasi: Bagaimana Webpack Bekerja</h3>
+            <p>Webpack adalah alat yang mengubah cara kita menulis kode front-end secara fundamental. Ia membangun <strong>Dependency Graph</strong> — peta hubungan antara semua file dalam proyek — lalu menggabungkan (bundle) semuanya jadi satu atau beberapa file optimal.</p>
+            <ul class="brutal-list">
+              <li><strong>Entry Point</strong>: File awal yang Webpack baca (<code>src/index.js</code>). Dari sini, Webpack melacak semua <code>import</code>.</li>
+              <li><strong>Output</strong>: Hasil bundling (biasanya <code>dist/bundle.js</code>).</li>
+              <li><strong>Loaders</strong>: "Penerjemah" agar Webpack bisa membaca file non-JS:
+                <ul>
+                  <li><code>css-loader</code> → Membaca file CSS menjadi modul JS.</li>
+                  <li><code>style-loader</code> → Menginjeksi CSS ke dalam tag <code>&lt;style&gt;</code> di HTML.</li>
+                </ul>
+              </li>
+              <li><strong>Plugins</strong>: Alat bantu tambahan:
+                <ul>
+                  <li><code>HtmlWebpackPlugin</code> → Otomatis generate file HTML yang sudah include script bundle.</li>
+                </ul>
+              </li>
+              <li><strong>Dev Server</strong>: <code>webpack-dev-server</code> dengan fitur <em>Hot Module Replacement</em> — perubahan kode langsung ter-reflect di browser tanpa F5.</li>
+            </ul>
+            <p class="highlight"><strong>Problem Solving:</strong> Kenapa CSS harus di-import dari JS? Karena Webpack perlu tahu SEMUA dependensi proyek. Dengan <code>import './style.css'</code> di <code>index.js</code>, Webpack bisa melacak, mengoptimasi, dan mem-bundle CSS bersama JS. Ini juga memungkinkan CSS Modules (scoped CSS) di masa depan.</p>
+          </div>
+
+          <div id="m07-kode" class="tab-panel">
+            <h3>💻 Bedah Kode: Konfigurasi Webpack (Common + Dev + Prod)</h3>
+            <pre class="brutal-code"><code>// webpack.common.js — Konfigurasi yang dipakai bersama
+const path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+module.exports = {
+  entry: './src/index.js',
+  output: {
+    path: path.resolve(__dirname, 'dist'),
+    filename: 'bundle.js',
+  },
+  module: {
+    rules: [
+      { test: /\.css$/, use: ['style-loader', 'css-loader'] }
+    ],
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: './src/index.html',
+      filename: 'index.html',
+    }),
+  ],
+};
+
+// webpack.dev.js — Khusus Development
+const { merge } = require('webpack-merge');
+const common = require('./webpack.common');
+
+module.exports = merge(common, {
+  mode: 'development',
+  devServer: { port: 9000 },
+});
+
+// webpack.prod.js — Khusus Production
+module.exports = merge(common, {
+  mode: 'production', // Otomatis minify + tree-shake
+});</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- MODUL 08: STUDI KASUS WEBPACK                                    -->
+      <!-- ================================================================ -->
+      <article id="modul-08" class="journal-card yellow">
+        <div class="card-header">
+          <span class="badge">MODUL 08</span>
+          <h2>Studi Kasus: Refactoring Club Finder ke Webpack</h2>
+          <div class="tab-nav">
+            <button class="tab-btn active" data-target="m08-teori">📖 Teori & Analisa</button>
+            <button class="tab-btn" data-target="m08-kode">💻 Source Code</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="m08-teori" class="tab-panel active">
+            <h3>Dokumentasi: Migrasi Proyek Legacy ke Webpack</h3>
+            <p>Di modul ini kita mengambil proyek <em>Club Finder</em> dari Modul 02 (yang masih menggunakan <code>&lt;script type="module"&gt;</code> manual di HTML) dan memigrasikannya ke ekosistem Webpack.</p>
+            <ul class="brutal-list">
+              <li><strong>Langkah 1</strong>: <code>npm init -y</code> di folder proyek → menghasilkan <code>package.json</code>.</li>
+              <li><strong>Langkah 2</strong>: Install dependensi: <code>npm install webpack webpack-cli webpack-dev-server html-webpack-plugin css-loader style-loader --save-dev</code>.</li>
+              <li><strong>Langkah 3</strong>: Pindahkan semua file sumber ke folder <code>src/</code>.</li>
+              <li><strong>Langkah 4</strong>: Buat <code>webpack.common.js</code>, <code>webpack.dev.js</code>, <code>webpack.prod.js</code>.</li>
+              <li><strong>Langkah 5</strong>: Hapus semua tag <code>&lt;script&gt;</code> dari HTML, ganti dengan <code>import</code> di <code>index.js</code>.</li>
+              <li><strong>Langkah 6</strong>: Jalankan <code>npm run start-dev</code> → Webpack dev server otomatis terbuka.</li>
+            </ul>
+            <p class="highlight"><strong>Problem Solving:</strong> Error paling sering saat migrasi: <code>Module not found</code>. Penyebabnya hampir selalu path <code>import</code> yang salah setelah restrukturisasi folder. Solusinya: pastikan semua <code>import</code> menggunakan path relatif yang benar (<code>./</code> untuk folder yang sama, <code>../</code> untuk naik satu level).</p>
+          </div>
+
+          <div id="m08-kode" class="tab-panel">
+            <h3>💻 Bedah Kode: Transformasi Script Tags ke Import</h3>
+            <pre class="brutal-code"><code>// SEBELUM (HTML tradisional — rawan error urutan):
+&lt;script src="./src/script/data/data-source.js"&gt;&lt;/script&gt;
+&lt;script src="./src/script/view/main.js"&gt;&lt;/script&gt;
+&lt;script src="./src/app.js"&gt;&lt;/script&gt;
+
+// SESUDAH (Webpack — satu entry point):
+// src/index.js
+import './styles/style.css';      // CSS di-import dari JS!
+import main from './scripts/main.js';
+
+main();  // Inisialisasi aplikasi</code></pre>
+            <p class="highlight"><strong>Keuntungan:</strong> Dengan Webpack, urutan loading file tidak lagi jadi masalah. Webpack secara otomatis mengurutkan dependensi berdasarkan graf impor. Tidak perlu lagi menghitung "script A harus dimuat sebelum script B".</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- MODUL 09: ASYNCHRONOUS JAVASCRIPT REQUEST                        -->
+      <!-- ================================================================ -->
+      <article id="modul-09" class="journal-card green">
+        <div class="card-header">
+          <span class="badge">MODUL 09</span>
+          <h2>Asynchronous JavaScript & Fetch API</h2>
+          <div class="tab-nav">
+            <button class="tab-btn active" data-target="m09-teori">📖 Teori & Analisa</button>
+            <button class="tab-btn" data-target="m09-kode">💻 Source Code</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="m09-teori" class="tab-panel active">
+            <h3>Dokumentasi Proyek: Dicoding Books — CRUD dengan REST API</h3>
+            <p>Proyek latihan <strong>Dicoding Books</strong> adalah aplikasi manajemen buku yang mengkonsumsi RESTful API sepenuhnya. Ini adalah modul krusial yang memperkenalkan konsep asinkron dan HTTP Request.</p>
+            <ul class="brutal-list">
+              <li><strong>Callback → Promise → Async/Await</strong>: Evolusi penulisan kode asinkron di JavaScript.</li>
+              <li><strong>Fetch API</strong>: Pengganti modern <code>XMLHttpRequest</code>. Lebih bersih, berbasis Promise.</li>
+              <li><strong>HTTP Methods</strong>:
+                <ul>
+                  <li><code>GET /list</code> → Mengambil semua buku.</li>
+                  <li><code>POST /add</code> → Menambah buku baru (butuh header + body JSON).</li>
+                  <li><code>PUT /edit/:id</code> → Mengupdate buku berdasarkan ID.</li>
+                  <li><code>DELETE /delete/:id</code> → Menghapus buku.</li>
+                </ul>
+              </li>
+              <li><strong>Error Handling</strong>: <code>try...catch</code> untuk menangkap error jaringan atau respons API gagal.</li>
+            </ul>
+            <p class="highlight"><strong>Problem Solving:</strong> Bug paling sering: lupa <code>JSON.stringify()</code> saat mengirim body, atau lupa header <code>'Content-Type': 'application/json'</code>. Tanpa header ini, server menerima data sebagai plain text dan gagal mem-parsing. Debugging butuh membuka tab Network di DevTools untuk melihat request/response mentah.</p>
+          </div>
+
+          <div id="m09-kode" class="tab-panel">
+            <h3>💻 Bedah Kode: CRUD Lengkap dengan async/await</h3>
+            <p>Berikut adalah 4 operasi CRUD dari proyek Dicoding Books. Perhatikan pola yang konsisten: <code>try → fetch → parse JSON → handle response → catch error</code>.</p>
+            <pre class="brutal-code"><code>const baseUrl = 'https://books-api.dicoding.dev';
+
+// CREATE — Menambah buku baru
+const insertBook = async (book) => {
+  try {
+    const response = await fetch(`${baseUrl}/add`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Auth-Token': '12345',
+      },
+      body: JSON.stringify(book), // WAJIB stringify!
+    });
+    const responseJson = await response.json();
+    showResponseMessage(responseJson.message);
+    getBook(); // Refresh daftar
+  } catch (error) {
+    showResponseMessage(error);
+  }
+};
+
+// READ — Mengambil semua buku
+const getBook = async () => {
+  try {
+    const response = await fetch(`${baseUrl}/list`);
+    const responseJson = await response.json();
+    renderAllBooks(responseJson.books);
+  } catch (error) {
+    showResponseMessage(error);
+  }
+};
+
+// DELETE — Menghapus buku berdasarkan ID
+const removeBook = async (bookId) => {
+  try {
+    const response = await fetch(`${baseUrl}/delete/${bookId}`, {
+      method: 'DELETE',
+      headers: { 'X-Auth-Token': '12345' },
+    });
+    const responseJson = await response.json();
+    showResponseMessage(responseJson.message);
+    getBook();
+  } catch (error) {
+    showResponseMessage(error);
+  }
+};</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- MODUL 10: SUBMISSION KEDUA — GRAND FINALE                        -->
+      <!-- ================================================================ -->
+      <article id="modul-10" class="journal-card blue">
+        <div class="card-header">
+          <span class="badge">MODUL 10 — GRAND FINALE</span>
+          <h2>Submission 2: Notes App + REST API</h2>
+          <div class="tab-nav">
+            <button class="tab-btn active" data-target="m10-teori">📖 Teori & Analisa</button>
+            <button class="tab-btn" data-target="m10-praktikum">🧪 Live Praktikum</button>
+            <button class="tab-btn" data-target="m10-kode">💻 Source Code</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="m10-teori" class="tab-panel active">
+            <h3>Dokumentasi Proyek: Integrasi Total Semua Modul</h3>
+            <p>Proyek pamungkas yang menggabungkan <strong>SELURUH</strong> materi dari Modul 01 sampai 09:</p>
+            <ul class="brutal-list">
+              <li><strong>Web Components</strong> (Modul 04): <code>&lt;app-bar&gt;</code>, <code>&lt;search-bar&gt;</code>, <code>&lt;note-item&gt;</code> — semua UI dienkapsulasi.</li>
+              <li><strong>Fetch API + Async/Await</strong> (Modul 09): CRUD ke <code>https://notes-api.dicoding.dev/v2</code>.</li>
+              <li><strong>Webpack</strong> (Modul 07): Bundling, dev server, pemisahan config common/dev/prod.</li>
+              <li><strong>Form Validation</strong> (Modul 01): Input judul dan isi catatan divalidasi sebelum dikirim ke API.</li>
+              <li><strong>CSS Grid/Flexbox</strong> (Modul 03): Layout responsif untuk grid catatan.</li>
+            </ul>
+            <h3>Struktur Folder Proyek:</h3>
+            <pre class="brutal-code"><code>notes-app/
+├── src/
+│   ├── components/
+│   │   ├── app-bar.js         ← Custom Element: Header
+│   │   ├── search-bar.js      ← Custom Element: Pencarian
+│   │   └── note-item.js       ← Custom Element: Kartu catatan
+│   ├── data/remote/
+│   │   └── notes-api.js       ← Class API: CRUD ke REST API
+│   ├── styles/
+│   │   └── style.css           ← Neo-Brutalism stylesheet
+│   └── index.js                ← Entry point: inisialisasi app
+├── index.html
+├── webpack.common.js
+├── webpack.dev.js
+├── webpack.prod.js
+└── package.json</code></pre>
+            <p class="highlight"><strong>Problem Solving Kritis:</strong><br>
+            1. <strong>CORS</strong>: Browser memblokir request lintas-domain. API Dicoding sudah mengizinkan CORS, tapi lupa header <code>Content-Type</code> menyebabkan preflight request gagal.<br>
+            2. <strong>Loading State</strong>: Tanpa indikator, user bingung apakah data sedang dimuat atau error. Solusi: tampilkan spinner/loading bar saat fetch berlangsung.<br>
+            3. <strong>Auto-Save Draft</strong>: Fitur bonus — menyimpan draft catatan ke <code>localStorage</code> saat mengetik, sehingga tidak hilang jika browser ter-refresh.</p>
+          </div>
+
+          <div id="m10-praktikum" class="tab-panel">
+            <h3>🧪 Praktikum: Notes App V2 (Neo-Brutalism + REST API)</h3>
+            <p>Coba langsung berinteraksi dengan aplikasi di bawah ini: tambah catatan baru, arsipkan, atau hapus. Semua data tersinkronisasi secara <em>real-time</em> dengan REST API Dicoding.</p>
+            <div class="brutal-window">
+              <div class="window-bar">
+                <span>Notes App V2 — Neo-Brutalism + REST API (Production Build)</span>
+                <div class="window-controls"><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span></div>
+              </div>
+              <iframe src="../10-[Submission Proyek Kedua]/notes-app/dist/index.html" class="brutal-iframe" style="height:700px;"></iframe>
+            </div>
+          </div>
+
+          <div id="m10-kode" class="tab-panel">
+            <h3>💻 Bedah Kode: notes-api.js — CRUD ke REST API Dicoding</h3>
+            <p>Class <code>NotesApi</code> mengabstraksi seluruh komunikasi ke server. Setiap method bersifat <code>static</code> sehingga bisa dipanggil tanpa instansiasi.</p>
+            <pre class="brutal-code"><code>const BASE_URL = 'https://notes-api.dicoding.dev/v2';
+
+class NotesApi {
+  // READ — Ambil semua catatan aktif
+  static async getNotes() {
+    const response = await fetch(`${BASE_URL}/notes`);
+    const responseJson = await response.json();
+    if (responseJson.status !== 'success') {
+      throw new Error(responseJson.message);
+    }
+    return responseJson.data;
+  }
+
+  // CREATE — Tambah catatan baru
+  static async createNote(title, body) {
+    const response = await fetch(`${BASE_URL}/notes`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, body }),
+    });
+    const responseJson = await response.json();
+    if (responseJson.status !== 'success') {
+      throw new Error(responseJson.message);
+    }
+    return responseJson.data;
+  }
+
+  // DELETE — Hapus catatan berdasarkan ID
+  static async deleteNote(id) {
+    const response = await fetch(`${BASE_URL}/notes/${id}`, {
+      method: 'DELETE',
+    });
+    const responseJson = await response.json();
+    if (responseJson.status !== 'success') {
+      throw new Error(responseJson.message);
+    }
+    return responseJson.message;
+  }
+
+  // ARCHIVE / UNARCHIVE
+  static async archiveNote(id) {
+    const response = await fetch(`${BASE_URL}/notes/${id}/archive`, {
+      method: 'POST',
+    });
+    const responseJson = await response.json();
+    if (responseJson.status !== 'success') {
+      throw new Error(responseJson.message);
+    }
+    return responseJson.message;
+  }
+}
+
+export default NotesApi;</code></pre>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

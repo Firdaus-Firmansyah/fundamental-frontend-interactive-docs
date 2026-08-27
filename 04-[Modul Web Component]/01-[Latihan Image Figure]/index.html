@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    <title>Tantangan: Image Figure dengan Shadow DOM & Slot</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 40px;
+        background-color: #f4f4f9;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+
+      /* CSS GLOBAL INI HANYA AKAN MEMENGARUHI REGULAR DOM, BUKAN SHADOW DOM */
+      figure {
+        max-width: 220px;
+        margin: 0;
+        padding: 5px;
+        border: 1px #c0c0c0 solid;
+
+        display: flex;
+        flex-flow: column;
+      }
+      
+      figure > img {
+        max-width: 100%;
+      }
+      
+      figure > figcaption {
+        padding: 3px;
+        background-color: #222;
+        text-align: center;
+        color: #fff;
+        font-family: sans-serif;
+        font-size: smaller;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- MENGGUNAKAN CUSTOM ELEMENT (Harus memiliki Shadow DOM dan Slot) -->
+    <!-- Elemen span di bawah adalah Light DOM yang akan masuk ke <slot> -->
+    <image-figure 
+      img="https://raw.githubusercontent.com/dicodingacademy/a163-bfwd-labs/301-image-figure-custom-elements/src/logo-g.jpg" 
+      imgAlt="Dicoding Logo g">
+      <span>Huruf g dalam logo Dicoding</span>
+    </image-figure>
+    
+    <hr style="width: 100%; border: 1px solid #ccc;"/>
+    
+    <!-- MENGGUNAKAN REGULAR DOM (Akan terpengaruh oleh Global CSS di atas) -->
+    <figure>
+      <img src="https://raw.githubusercontent.com/dicodingacademy/a163-bfwd-labs/301-image-figure-custom-elements/src/logo-g.jpg" alt="Dicoding Logo g" width="220" />
+      <figcaption>Huruf g dalam logo Dicoding (Regular DOM)</figcaption>
+    </figure>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

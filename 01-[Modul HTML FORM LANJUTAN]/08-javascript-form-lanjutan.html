@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan 8: JavaScript & Form</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; max-width: 600px; background-color: #f3f4f6; }
+    h2 { color: #111827; border-bottom: 2px solid #3b82f6; padding-bottom: 5px; margin-top: 30px; }
+    form { background-color: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; color: #374151; }
+    
+    input[type="text"] {
+      width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 4px; box-sizing: border-box; font-size: 16px;
+    }
+    
+    .checkbox-label { display: inline-flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; }
+    
+    button {
+      width: 100%; padding: 12px; background-color: #3b82f6; color: white; border: none; 
+      border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 10px;
+    }
+    button:hover { background-color: #2563eb; }
+    
+    .btn-secondary { background-color: #10b981; margin-top: 10px; }
+    .btn-secondary:hover { background-color: #059669; }
+
+    /* Kelas khusus untuk menyembunyikan elemen secara default (Form Kondisional) */
+    .hidden { display: none; }
+    
+    #result-box { 
+      margin-top: 20px; padding: 15px; background-color: #e5e7eb; border-left: 4px solid #4b5563; font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Interaksi Lanjutan (JavaScript)</h1>
+
+  <form id="jsForm" action="https://google.com">
+    <!-- 
+      action di atas sengaja diisi URL Google. 
+      Nantinya JavaScript akan MEMBATALKAN aksi pindah halaman ini (preventDefault).
+    -->
+
+    <h2>1. Perbedaan .value vs .getAttribute</h2>
+    <div class="form-group">
+      <label for="namaPengguna">Nama Lengkap (Ubah teks ini lalu klik cek):</label>
+      <input type="text" id="namaPengguna" name="nama" value="Fulan bin Fulan">
+    </div>
+    <button type="button" class="btn-secondary" id="btnCekNilai">Cek Perbedaan Nilai</button>
+
+    <h2>2. Form Kondisional (Dinamis)</h2>
+    <div class="form-group">
+      <label class="checkbox-label">
+        <!-- Event onChange akan mendeteksi centang -->
+        <input type="checkbox" id="checkMenikah" name="status_menikah"> Saya sudah menikah
+      </label>
+    </div>
+
+    <!-- Kotak ini disembunyikan pakai CSS .hidden secara default -->
+    <div class="form-group hidden" id="boxJumlahAnak">
+      <label for="jumlahAnak">Berapa jumlah anak Anda?</label>
+      <input type="number" id="jumlahAnak" name="anak" style="width: 100%; padding: 10px;">
+    </div>
+
+    <h2>3. Mencegah Reload (SPA)</h2>
+    <button type="submit" id="btnSubmit">Submit Data (Tanpa Reload)</button>
+  </form>
+
+  <div id="result-box" class="hidden">
+    <!-- Kotak untuk menampilkan log interaksi JS -->
+  </div>
+
+  <script>
+    // --- SKENARIO 1: .value vs .getAttribute('value') ---
+    const btnCekNilai = document.getElementById('btnCekNilai');
+    const inputNama = document.getElementById('namaPengguna');
+    const resultBox = document.getElementById('result-box');
+
+    btnCekNilai.addEventListener('click', function() {
+      const nilaiAtributAwal = inputNama.getAttribute('value');
+      const nilaiAktualTerbaru = inputNama.value;
+      
+      resultBox.classList.remove('hidden');
+      resultBox.innerHTML = `
+        <strong>[Cek Nilai]</strong><br>
+        1. <code>.getAttribute('value')</code> : ${nilaiAtributAwal} <br>
+           <em>(Selalu sama dengan HTML asal, tidak peduli apa yang diketik)</em><br><br>
+        2. <code>.value</code> : ${nilaiAktualTerbaru} <br>
+           <em>(Menangkap ketikan terbaru user secara live!)</em>
+      `;
+    });
+
+
+    // --- SKENARIO 2: FORM KONDISIONAL ---
+    const checkMenikah = document.getElementById('checkMenikah');
+    const boxJumlahAnak = document.getElementById('boxJumlahAnak');
+
+    checkMenikah.addEventListener('change', function() {
+      // Jika dicentang, hilangkan class 'hidden' untuk menampilkannya
+      if (checkMenikah.checked) {
+        boxJumlahAnak.classList.remove('hidden');
+      } else {
+        // Jika centang dicabut, sembunyikan lagi dan reset isinya
+        boxJumlahAnak.classList.add('hidden');
+        document.getElementById('jumlahAnak').value = '';
+      }
+    });
+
+
+    // --- SKENARIO 3: MENCEGAH RELOAD HALAMAN (preventDefault) ---
+    const jsForm = document.getElementById('jsForm');
+
+    jsForm.addEventListener('submit', function(event) {
+      // 1. INSTRUKSI SAKTI: Hentikan browser pindah ke action URL (google.com)
+      event.preventDefault();
+
+      // 2. Tampilkan log di result box
+      resultBox.classList.remove('hidden');
+      resultBox.innerHTML = `
+        <strong>[Submit Berhasil Dicegah!]</strong><br>
+        Halaman tidak me-reload dan Anda tidak terlempar ke google.com berkat <code>event.preventDefault()</code>. <br><br>
+        Di dunia nyata, di baris inilah Anda memanggil fungsi AJAX (fetch) untuk mengirim data ke server di belakang layar secara diam-diam. 🕵️‍♂️
+      `;
+    });
+  </script>
+
+</body>
+</html>
